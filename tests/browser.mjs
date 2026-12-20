@@ -160,20 +160,25 @@ try {
         const waitDownload = page.waitForEvent("download");
         await click("Export JSON");
         const downloaded = await waitDownload;
-        await page
-          .getByLabel("Backup JSON")
-          .setInputFiles({
-            name: "backup.json",
-            mimeType: "application/json",
-            buffer: fs.readFileSync(await downloaded.path()),
-          });
+        await page.getByLabel("Backup JSON").setInputFiles({
+          name: "backup.json",
+          mimeType: "application/json",
+          buffer: fs.readFileSync(await downloaded.path()),
+        });
         await click("Preview restore");
         await seen("Source alex/demo");
         if (fs.existsSync("dist/extras.js")) {
           await click("Actions");
           await click("Browse workflow files");
           await click("Report · active");
-          await page.getByLabel("Region *").fill("India");
+          await page
+            .getByRole("button", { name: "Review dispatch" })
+            .or(page.locator("#notice.error:visible"))
+            .first()
+            .waitFor();
+          if (await page.locator("#notice.error").isVisible())
+            throw Error(await page.locator("#notice").innerText());
+          await page.getByLabel("region", { exact: true }).fill("India");
           await click("Review dispatch");
           await page.fill("#confirm", "alex/demo");
           await page.click("#apply");
@@ -185,6 +190,13 @@ try {
           await click("Encrypt and save");
           await page.fill("#confirm", "DEMO");
           await page.click("#apply");
+          await page
+            .getByText("HTTP 200", { exact: false })
+            .or(page.locator("#notice.error:visible"))
+            .first()
+            .waitFor();
+          if (await page.locator("#notice.error").isVisible())
+            throw Error(await page.locator("#notice").innerText());
           await seen("HTTP 200");
           const request = writes.shift()[1];
           assert.equal(request.key_id, "fixture");

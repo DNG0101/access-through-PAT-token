@@ -28,6 +28,9 @@ jobs:
           if git grep -E '(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{50,})' -- src scripts tests; then exit 1; fi
       - run: npm run build
       - run: npm test
+      - run: node scripts/integration.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run browser
         env:
