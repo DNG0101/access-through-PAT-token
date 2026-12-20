@@ -157,7 +157,9 @@ for (const [path, group] of Object.entries(s.paths))
         "issues/list-for-repo",
         "pulls/list",
       ].includes(id),
-      automated: "registry checks only",
+      automated: blocked
+        ? "registry checks only"
+        : "registry and URL construction",
       live: "not tested",
       status: blocked || "Not yet verified",
       hash: createHash("sha256")

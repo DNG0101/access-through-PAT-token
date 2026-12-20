@@ -26,3 +26,21 @@ test("documented fine-grained permissions are separate from granted access", () 
   assert.match(issue.permissions, /Issues/);
   assert.equal(issue.live, "not tested");
 });
+import { route } from "../dist/forms.js";
+import { safePath } from "../dist/client.js";
+test("every dynamic form resolves to an approved API URL", () => {
+  for (const op of operations.filter((x) => x.dynamic)) {
+    const form = (forms[op.category] ??= JSON.parse(
+      fs.readFileSync("dist/" + op.category + ".json"),
+    ))[op.id];
+    const values = Object.fromEntries(
+      form.params.map((p) => [p.name, "example"]),
+    );
+    const path = route(op, form, values);
+    assert.equal(
+      new URL(safePath(path)).origin,
+      "https://api.github.com",
+      op.id,
+    );
+  }
+});

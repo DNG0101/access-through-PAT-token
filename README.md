@@ -52,7 +52,7 @@ Use Node 24, npm, zip and a static HTTP server. Direct dependencies are pinned i
 
 ```sh
 npm install --ignore-scripts
-npm audit --audit-level=high
+npm audit --audit-level=low
 npm run check
 npm run build
 npm test
@@ -68,4 +68,4 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 ## Coverage limits
 
-The pinned catalog contains 1,307 operations with 1,248 dynamic forms. 1,093 operations match GitHub's fine-grained listing. These sets overlap. Many resources use generated controls. Some routes require different authentication, special headers, binary transfer or redirects. Complex schemas may require the JSON override. Additional limitations include incomplete response validation, partial permission inference, no SQLite runtime, no complete IDE or project board, limited starter templates and automation recipes, and no full repository disaster recovery. No live PAT mutation suite has been run. Tests use synthetic fixtures. A token cannot confer unrestricted network, compute, storage, subscription, device or server access.
+The pinned catalog contains 1,307 operations with 1,248 dynamic forms. 1,093 operations match GitHub's fine-grained listing. These sets overlap. Many resources use generated controls. Some routes require different authentication, special headers, binary transfer or redirects. Complex schemas may require the JSON override. Additional limitations include incomplete response validation, partial permission inference, no SQLite runtime, no complete IDE or project board, limited starter templates and automation recipes, and no full repository disaster recovery. No live PAT mutation suite has been run. Mutation and PAT tests use synthetic fixtures. CI also verifies a real read-only repository metadata request with the workflow identity. A token cannot confer unrestricted network, compute, storage, subscription, device or server access.
