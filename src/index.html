@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; connect-src 'self' https://api.github.com; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' https://avatars.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>GitHub Universal Control Center</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main id="login">
+      <section class="welcome">
+        <div class="brand">
+          <span class="mark">⑂</span> GITHUB &nbsp; / &nbsp; PERSONAL WORKSPACE
+        </div>
+        <h1>GitHub Universal<br />Control Center</h1>
+        <p>
+          Manage repositories, workflows and projects from one browser session.
+        </p>
+        <form id="connect" autocomplete="off">
+          <label for="pat">Personal access token</label>
+          <div class="row">
+            <input
+              required
+              id="pat"
+              type="password"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="Classic or fine-grained token"
+            /><button id="show" type="button">Show</button>
+          </div>
+          <small id="kind"
+            >Use a short-lived, fine-grained token with minimal access.</small
+          >
+          <button class="primary" id="submit">
+            Connect to GitHub &nbsp; →
+          </button>
+        </form>
+        <aside>
+          Sent directly to <strong>api.github.com</strong>. Held in memory until
+          you disconnect, reload or remain idle for 15 minutes. Extensions and
+          compromised deployments can read tokens. Review the
+          <a
+            href="https://github.com/DNG0101/PAT"
+            target="_blank"
+            rel="noopener"
+            >source</a
+          >
+          and prefer a trusted local copy.
+        </aside>
+        <div class="row">
+          <a
+            href="https://github.com/settings/personal-access-tokens/new"
+            target="_blank"
+            rel="noopener"
+            >Create a token ↗</a
+          ><a download href="./local.zip">Download local build ↓</a>
+        </div>
+      </section>
+    </main>
+    <div id="shell" hidden>
+      <header>
+        <b>⑂ &nbsp; Control Center</b
+        ><select id="repo" aria-label="Repository"></select
+        ><input
+          id="search"
+          type="search"
+          aria-label="Search operations"
+          placeholder="Search operations  /"
+        /><small id="limit"></small><button id="stop">Cancel</button
+        ><button id="logout">Disconnect</button>
+      </header>
+      <div class="layout">
+        <nav id="nav" aria-label="Workspace"></nav>
+        <main id="work"></main>
+      </div>
+    </div>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <dialog>
+      <h2>Review change</h2>
+      <pre id="review"></pre>
+      <label id="confirmLabel" for="confirm"></label
+      ><input id="confirm" autocomplete="off" />
+      <div class="row">
+        <button id="back">Cancel</button
+        ><button class="danger" id="apply" disabled>Confirm change</button>
+      </div>
+    </dialog>
+  </body>
+</html>

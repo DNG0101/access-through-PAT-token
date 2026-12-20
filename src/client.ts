@@ -1,77 +1,212 @@
-const origin='https://api.github.com'
-export function safePath(path:string){
- if(!/^\/(?!\/)/.test(path)||/[\\#\s\x00-\x1f]/.test(path)||new URL(path,origin).origin!==origin||path.split('?')[0].split('/').some(x=>/^\.{1,2}$/.test(decodeURIComponent(x))))throw Error('Invalid GitHub API path')
- return origin+path
+const origin = "https://api.github.com";
+export function safePath(path: string) {
+  if (
+    !/^\/(?!\/)/.test(path) ||
+    /[\\#\s\x00-\x1f]/.test(path) ||
+    new URL(path, origin).origin !== origin ||
+    path
+      .split("?")[0]
+      .split("/")
+      .some((x) => /^\.{1,2}$/.test(decodeURIComponent(x)))
+  )
+    throw Error("Invalid GitHub API path");
+  return origin + path;
 }
-export function redact(s:string){
- return s.replace(/(?:github_pat_|gh[pousr]_)[a-zA-Z0-9_]+|Bearer\s+[^\s"]+|-----BEGIN [^-]*PRIVATE KEY-----[\s\S]*?-----END [^-]*PRIVATE KEY-----/gi,'[redacted]').replace(/("(?:token|password|secret|access_token|authorization|client_secret|private_key)"\s*:\s*)"(?:[^"\\]|\\.)*"/gi,'$1"[redacted]"')
+export function redact(s: string) {
+  return s
+    .replace(
+      /(?:github_pat_|gh[pousr]_)[a-zA-Z0-9_]+|Bearer\s+[^\s"]+|-----BEGIN [^-]*PRIVATE KEY-----[\s\S]*?-----END [^-]*PRIVATE KEY-----/gi,
+      "[redacted]",
+    )
+    .replace(
+      /("(?:token|password|secret|access_token|authorization|client_secret|private_key)"\s*:\s*)"(?:[^"\\]|\\.)*"/gi,
+      '$1"[redacted]"',
+    );
 }
-const advice:Record<number,string>={401:'Token expired, revoked or invalid. Reconnect.',403:'Check rate limits, repository permissions, SSO, organization approval and plan.',404:'Verify target and token access. Private resources may be hidden.',409:'Conflict. Reload and compare before saving.',422:'Check fields, branch protection and current SHA.',429:'Rate limited. Wait for reset.'}
-type Result={status:number,data:unknown,headers:Record<string,string>,ms:number}
-export class Session{
- #token:string
- #controller=new AbortController()
- #queue:Promise<unknown>=Promise.resolve()
- #active=new Map<string,Promise<Result>>()
- #cache=new Map<string,Result>()
- #nextWrite=0
- #pause=0
- history:string[]=[]
- ok=0
- failed=0
- expired:()=>void
- notify:(result:Result)=>void
- constructor(token:string,expired:()=>void,notify:(result:Result)=>void){
- this.expired=expired;this.notify=notify
- if(!token||/\s/.test(token))throw Error('Enter a valid token')
- this.#token=token
- }
- cancel(){this.#controller.abort();this.#controller=new AbortController();this.#active.clear()}
- close(){this.cancel();this.#token='';this.#cache.clear();this.history=[]}
- request(path:string,method='GET',body?:unknown,accept='application/vnd.github+json'){
- const url=safePath(path), token=this.#token
- if(!token||!['GET','PUT','PATCH','POST','DELETE','HEAD'].includes(method))throw Error('Disconnected or unsupported method')
- const payload=body===undefined?undefined:JSON.stringify(body)
- if([url,decodeURIComponent(url),payload||'',accept].some(x=>x.includes(token)))throw Error('Credentials cannot be used as request data')
- const signal=this.#controller.signal,read=method==='GET',key=method+url+accept
- if(read&&this.#active.has(key))return this.#active.get(key)!
- const perform=async():Promise<Result>=>{
- signal.throwIfAborted()
- const cached=read?this.#cache.get(key):undefined
- const headers:Record<string,string>={Authorization:'Bearer '+this.#token,Accept:accept,'X-GitHub-Api-Version':'2026-03-10'}
- if(payload)headers['Content-Type']='application/json'
- if(cached?.headers.etag)headers['If-None-Match']=cached.headers.etag
- const start=performance.now()
- for(let attempt=0;;attempt++){
- const wait=Math.max(this.#pause,read?0:this.#nextWrite)-Date.now()
- if(wait>60000)throw Error('Rate limited until '+new Date(this.#pause).toLocaleTimeString())
- if(wait>0)await new Promise<void>(resolve=>setTimeout(resolve,wait))
- signal.throwIfAborted()
- if(!read){this.#cache.clear();this.#nextWrite=Date.now()+1050}
- const response=await fetch(url,{method,headers,body:payload,redirect:'error',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([signal,AbortSignal.timeout(30000)])}).catch(()=>{throw Error(signal.aborted?'Cancelled. Verify pending writes.':'Network, timeout, CORS or blocked redirect. Check GitHub before repeating a write.')})
- const h=Object.fromEntries(response.headers.entries())
- if(h['retry-after'])this.#pause=Date.now()+Number(h['retry-after'])*1000
- if(h['x-ratelimit-remaining']==='0')this.#pause=Number(h['x-ratelimit-reset'])*1000
- if(read&&response.status>=500&&attempt<2){await new Promise(r=>setTimeout(r,350*2**attempt+Math.random()*200));continue}
- const raw=await response.text()
- signal.throwIfAborted()
- let data:unknown=raw
- try{data=JSON.parse(raw)}catch{}
- const result={status:response.status,data:response.status===304&&cached?cached.data:data,headers:h,ms:Math.round(performance.now()-start)}
- this.history.unshift(method+' '+redact(path.split('?')[0])+' · '+response.status+' · '+result.ms+' ms')
- this.history.length=Math.min(30,this.history.length)
- if(!response.ok&&response.status!==304){
- if(response.status===429||/secondary rate limit/i.test(raw))this.#pause=Math.max(this.#pause,Date.now()+60000)
- if(response.status===401)this.expired()
- throw Error(method+' '+redact(path.split('?')[0])+' · '+response.status+' '+(advice[response.status]||'Check GitHub documentation.')+' '+redact(raw.split(token).join('[redacted]')).slice(0,800))
- }
- if(read&&h.etag&&raw.length<1500000&&response.ok){if(this.#cache.size>=12)this.#cache.delete(this.#cache.keys().next().value!);this.#cache.set(key,result)}
- this.ok++;this.notify(result);return result
- }
- }
- const job=this.#queue.then(perform).catch(e=>{this.failed++;throw e}).finally(()=>{if(this.#active.get(key)===job)this.#active.delete(key)})
- this.#queue=job.catch(()=>{})
- if(read)this.#active.set(key,job)
- return job
- }
+const advice: Record<number, string> = {
+  401: "Token expired, revoked or invalid. Reconnect.",
+  403: "Check rate limits, repository permissions, SSO, organization approval and plan.",
+  404: "Verify target and token access. Private resources may be hidden.",
+  409: "Conflict. Reload and compare before saving.",
+  422: "Check fields, branch protection and current SHA.",
+  429: "Rate limited. Wait for reset.",
+};
+type Result = {
+  status: number;
+  data: unknown;
+  headers: Record<string, string>;
+  ms: number;
+};
+export class Session {
+  #token: string;
+  #controller = new AbortController();
+  #queue: Promise<unknown> = Promise.resolve();
+  #active = new Map<string, Promise<Result>>();
+  #cache = new Map<string, Result>();
+  #nextWrite = 0;
+  #pause = 0;
+  history: string[] = [];
+  ok = 0;
+  failed = 0;
+  expired: () => void;
+  notify: (result: Result) => void;
+  constructor(
+    token: string,
+    expired: () => void,
+    notify: (result: Result) => void,
+  ) {
+    this.expired = expired;
+    this.notify = notify;
+    if (!token || /\s/.test(token)) throw Error("Enter a valid token");
+    this.#token = token;
+  }
+  cancel() {
+    this.#controller.abort();
+    this.#controller = new AbortController();
+    this.#active.clear();
+  }
+  close() {
+    this.cancel();
+    this.#token = "";
+    this.#cache.clear();
+    this.history = [];
+  }
+  request(
+    path: string,
+    method = "GET",
+    body?: unknown,
+    accept = "application/vnd.github+json",
+  ) {
+    const url = safePath(path),
+      token = this.#token;
+    if (
+      !token ||
+      !["GET", "PUT", "PATCH", "POST", "DELETE", "HEAD"].includes(method)
+    )
+      throw Error("Disconnected or unsupported method");
+    const payload = body === undefined ? undefined : JSON.stringify(body);
+    if (
+      [url, decodeURIComponent(url), payload || "", accept].some((x) =>
+        x.includes(token),
+      )
+    )
+      throw Error("Credentials cannot be used as request data");
+    const signal = this.#controller.signal,
+      read = method === "GET",
+      key = method + url + accept;
+    if (read && this.#active.has(key)) return this.#active.get(key)!;
+    const perform = async (): Promise<Result> => {
+      signal.throwIfAborted();
+      const cached = read ? this.#cache.get(key) : undefined;
+      const headers: Record<string, string> = {
+        Authorization: "Bearer " + this.#token,
+        Accept: accept,
+        "X-GitHub-Api-Version": "2026-03-10",
+      };
+      if (payload) headers["Content-Type"] = "application/json";
+      if (cached?.headers.etag) headers["If-None-Match"] = cached.headers.etag;
+      const start = performance.now();
+      for (let attempt = 0; ; attempt++) {
+        const wait =
+          Math.max(this.#pause, read ? 0 : this.#nextWrite) - Date.now();
+        if (wait > 60000)
+          throw Error(
+            "Rate limited until " + new Date(this.#pause).toLocaleTimeString(),
+          );
+        if (wait > 0)
+          await new Promise<void>((resolve) => setTimeout(resolve, wait));
+        signal.throwIfAborted();
+        if (!read) {
+          this.#cache.clear();
+          this.#nextWrite = Date.now() + 1050;
+        }
+        const response = await fetch(url, {
+          method,
+          headers,
+          body: payload,
+          redirect: "error",
+          cache: "no-store",
+          credentials: "omit",
+          referrerPolicy: "no-referrer",
+          signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
+        }).catch(() => {
+          throw Error(
+            signal.aborted
+              ? "Cancelled. Verify pending writes."
+              : "Network, timeout, CORS or blocked redirect. Check GitHub before repeating a write.",
+          );
+        });
+        const h = Object.fromEntries(response.headers.entries());
+        if (h["retry-after"])
+          this.#pause = Date.now() + Number(h["retry-after"]) * 1000;
+        if (h["x-ratelimit-remaining"] === "0")
+          this.#pause = Number(h["x-ratelimit-reset"]) * 1000;
+        if (read && response.status >= 500 && attempt < 2) {
+          await new Promise((r) =>
+            setTimeout(r, 350 * 2 ** attempt + Math.random() * 200),
+          );
+          continue;
+        }
+        const raw = await response.text();
+        signal.throwIfAborted();
+        let data: unknown = raw;
+        try {
+          data = JSON.parse(raw);
+        } catch {}
+        const result = {
+          status: response.status,
+          data: response.status === 304 && cached ? cached.data : data,
+          headers: h,
+          ms: Math.round(performance.now() - start),
+        };
+        this.history.unshift(
+          method +
+            " " +
+            redact(path.split("?")[0]) +
+            " · " +
+            response.status +
+            " · " +
+            result.ms +
+            " ms",
+        );
+        this.history.length = Math.min(30, this.history.length);
+        if (!response.ok && response.status !== 304) {
+          if (response.status === 429 || /secondary rate limit/i.test(raw))
+            this.#pause = Math.max(this.#pause, Date.now() + 60000);
+          if (response.status === 401) this.expired();
+          throw Error(
+            method +
+              " " +
+              redact(path.split("?")[0]) +
+              " · " +
+              response.status +
+              " " +
+              (advice[response.status] || "Check GitHub documentation.") +
+              " " +
+              redact(raw.split(token).join("[redacted]")).slice(0, 800),
+          );
+        }
+        if (read && h.etag && raw.length < 1500000 && response.ok) {
+          if (this.#cache.size >= 12)
+            this.#cache.delete(this.#cache.keys().next().value!);
+          this.#cache.set(key, result);
+        }
+        this.ok++;
+        this.notify(result);
+        return result;
+      }
+    };
+    const job: Promise<Result> = this.#queue
+      .then(perform)
+      .catch((e) => {
+        this.failed++;
+        throw e;
+      })
+      .finally(() => {
+        if (this.#active.get(key) === job) this.#active.delete(key);
+      });
+    this.#queue = job.catch(() => {});
+    if (read) this.#active.set(key, job);
+    return job;
+  }
 }

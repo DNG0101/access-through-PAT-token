@@ -16,7 +16,7 @@ jobs:
           node-version: '24'
       - run: |
           CORE_ONLY=1 node scripts/build.mjs --update
-          node --test tests/*.test.mjs
+          CORE_ONLY=1 node --test tests/*.test.mjs
           git diff --quiet catalog.json && exit 0
           git config user.name github-actions
           git config user.email github-actions[bot]@users.noreply.github.com
