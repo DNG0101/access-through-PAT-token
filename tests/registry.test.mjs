@@ -1,0 +1,16 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+const {operations}=JSON.parse(fs.readFileSync('dist/coverage.json'))
+const forms={}
+test('registry IDs, paths, schema records and exclusions',()=>{
+ assert.ok(operations.length>900)
+ for(let o of operations){
+ const form=(forms[o.category]??=JSON.parse(fs.readFileSync('dist/'+o.category+'.json')))[o.id]
+ assert.ok(form)
+ assert.ok(o.path.startsWith('/')&&!o.path.startsWith('//'))
+ assert.equal(o.dynamic,!o.blocked)
+ for(let [,name] of o.path.matchAll(/{([^}]+)}/g))assert.ok(form.params.some(p=>p.name===name),o.id+' '+name)
+ }
+ assert.equal(new Set(operations.map(o=>o.id)).size,operations.length)
+})
