@@ -280,3 +280,28 @@ dialog input {
     padding: 13px;
   }
 }
+.nested {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  min-width: 0;
+}
+.nested[open] > summary {
+  margin-bottom: 12px;
+}
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+}
+.directory button {
+  text-align: left;
+}
+.directory article {
+  gap: 6px;
+}
+.directory small {
+  font-weight: 500;
+}
+.directory h3 {
+  margin: 0;
+}

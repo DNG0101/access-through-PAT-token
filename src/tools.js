@@ -13,7 +13,7 @@ import {
   save,
   run,
 } from "./ui.js";
-import { segment, encode, decode } from "./forms.js";
+import { segment, encode, decode, bytesToBase64, branchName } from "./forms.js";
 import { redact } from "./client.js";
 const extras = () => import("./extras.js");
 const pathOf = (p) => p.split("/").map(segment).join("/");
@@ -63,16 +63,29 @@ export async function tools(ctx, root, name) {
           (f) =>
             f.path +
             "\n" +
-            (f.content ??
-              (f.sha === null ? "DELETE" : "Existing blob " + f.sha)),
+            (f.bytes
+              ? "Binary file · " + f.bytes.length + " bytes"
+              : (f.content ??
+                (f.sha === null ? "DELETE" : "Existing blob " + f.sha))),
         )
         .join("\n");
     if (!(await approve(repo, summary))) return;
     if (parent !== (await tip())) throw Error("Branch changed. Review again.");
+    const entries = [];
+    for (const f of files) {
+      if (f.bytes) {
+        const blob = await api.request(base + "/git/blobs", "POST", {
+          encoding: "base64",
+          content: bytesToBase64(f.bytes),
+        });
+        if (!blob.data.sha) throw Error("GitHub did not return a blob SHA");
+        entries.push({ path: f.path, sha: blob.data.sha });
+      } else entries.push(f);
+    }
     const newTree = (
       await api.request(base + "/git/trees", "POST", {
         base_tree: tree,
-        tree: files.map((f) => ({ mode: "100644", type: "blob", ...f })),
+        tree: entries.map((f) => ({ mode: "100644", type: "blob", ...f })),
       })
     ).data;
     const c = (
@@ -314,7 +327,29 @@ export async function tools(ctx, root, name) {
       );
     }
   }
-  const upload = input("Upload text files");
+  const upload = input("Upload files"),
+    folder = input("Target folder (optional)"),
+    newBranch = input("New branch name");
+  async function createBranch() {
+    if (changed) throw Error("Save your edits before switching branches.");
+    const source = branch.value,
+      name = newBranch.value,
+      ref = branchName(name);
+    const sha = (await api.request(base + "/git/ref/heads/" + pathOf(source)))
+      .data.object.sha;
+    if (
+      !(await approve(
+        repo,
+        "Create " + ref + " in " + repo + " from " + source + " at " + sha,
+      ))
+    )
+      return;
+    await api.request(base + "/git/refs", "POST", { ref, sha });
+    notice("Branch created");
+    branch.value = name;
+    newBranch.value = "";
+    await browse("");
+  }
   upload.type = "file";
   upload.multiple = true;
   root.append(
@@ -330,6 +365,7 @@ export async function tools(ctx, root, name) {
         for (let b of r.data) branchList.add(new Option(b.name, b.name));
       }),
     ),
+    row(newBranch, btn("Create branch", createBranch)),
     row(
       path,
       btn("Open", () => browse(path.value)),
@@ -345,16 +381,35 @@ export async function tools(ctx, root, name) {
     ),
     row(
       upload,
-      btn("Commit text uploads to root", async () => {
+      folder,
+      btn("Review file uploads", async () => {
+        if (changed) throw Error("Save your edits before uploading files.");
+        const selected = [...upload.files];
+        if (!selected.length) throw Error("Select files to upload");
+        if (selected.reduce((n, f) => n + f.size, 0) > 25 * 1024 * 1024)
+          throw Error("Select up to 25 MiB at a time for browser uploads");
+        const prefix = folder.value.replace(/\/+$/, "");
         const files = await Promise.all(
-          [...upload.files].map(async (f) => ({
-            path: f.name,
-            content: new TextDecoder("utf8", { fatal: true }).decode(
-              await f.arrayBuffer(),
-            ),
-          })),
+          selected.map(async (f) => {
+            const path = (prefix ? prefix + "/" : "") + f.name;
+            const bytes = new Uint8Array(await f.arrayBuffer());
+            const content = new TextDecoder("utf-8", {
+              ignoreBOM: true,
+            }).decode(bytes);
+            if (redact(content) !== content)
+              throw Error("Remove detected credentials from " + f.name);
+            if (content.includes("\uFFFD") || content.includes("\0")) {
+              if (path.startsWith(".github/workflows/"))
+                throw Error("Workflows must be readable text");
+              return { path, bytes };
+            }
+            return { path, content };
+          }),
         );
-        if (await commit(files)) await browse("");
+        if (await commit(files)) {
+          upload.value = "";
+          await browse(prefix);
+        }
       }),
     ),
     pane,

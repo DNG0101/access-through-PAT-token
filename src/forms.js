@@ -96,3 +96,24 @@ export function encode(str) {
 export function typed(target, answer) {
   return !!target && target === answer;
 }
+
+export function bytesToBase64(bytes) {
+  let data = "";
+  for (let i = 0; i < bytes.length; i += 24576)
+    data += btoa(String.fromCharCode(...bytes.subarray(i, i + 24576)));
+  return data;
+}
+export function branchName(value) {
+  if (
+    !value ||
+    value === "@" ||
+    value.startsWith("-") ||
+    value.endsWith(".") ||
+    value.includes("..") ||
+    value.includes("@{") ||
+    /[\x00-\x20\x7f~^:?*\[\\]/.test(value) ||
+    value.split("/").some((s) => !s || s.startsWith(".") || s.endsWith(".lock"))
+  )
+    throw Error("Invalid Git branch name");
+  return "refs/heads/" + value;
+}

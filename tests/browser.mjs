@@ -49,6 +49,40 @@ try {
             req.headers().authorization,
             "Bearer test-session-fixture",
           );
+          if (
+            p === "/graphql" &&
+            req.postDataJSON().query.startsWith("query ControlType")
+          ) {
+            const key = req.postDataJSON().variables.name;
+            const scalar = { kind: "SCALAR", name: "String" };
+            const fields =
+              key === "Query"
+                ? [
+                    {
+                      name: "viewer",
+                      args: [],
+                      type: { kind: "OBJECT", name: "User" },
+                    },
+                  ]
+                : key === "User"
+                  ? [{ name: "login", args: [], type: scalar }]
+                  : [
+                      {
+                        name: "testChange",
+                        args: [
+                          {
+                            name: "title",
+                            type: { kind: "NON_NULL", ofType: scalar },
+                          },
+                        ],
+                        type: scalar,
+                      },
+                    ];
+            return route.fulfill({
+              json: { data: { __type: { fields } } },
+              headers: { "access-control-allow-origin": "*" },
+            });
+          }
           if (req.method() !== "GET") writes.push([p, req.postDataJSON()]);
           const response = {
             "/user": { login: "alex" },
@@ -61,6 +95,7 @@ try {
               },
             ],
             "/user/orgs": [],
+            "/repos/alex/demo/releases": [{ name: "Demo release", id: 231 }],
             "/repos/alex/demo/actions/workflows": {
               total_count: 1,
               workflows: [
@@ -113,6 +148,58 @@ try {
         await seen("Repositories loaded");
         assert.equal(await page.locator("#work img").count(), 0);
         assert.equal(await page.inputValue("#pat"), "");
+        if (engine === "chromium" && width === 1280) {
+          const total = await page.evaluate(async () => {
+            const { explore } = await import("./explorer.js");
+            const { operations } = await (
+              await fetch("./coverage.json")
+            ).json();
+            const original = window.fetch,
+              cache = new Map();
+            window.fetch = async (url) => {
+              if (!cache.has(url))
+                cache.set(url, await (await original(url)).json());
+              return { ok: true, json: () => cache.get(url) };
+            };
+            let count = 0;
+            try {
+              for (const op of operations) {
+                const root = document.createElement("div");
+                await explore({ repo: "alex/demo", user: "alex" }, root, op.id);
+                const execute = [...root.querySelectorAll("button")].some(
+                  (b) => b.textContent === "Execute",
+                );
+                if (execute !== op.dynamic) throw Error(op.id + " form failed");
+                if (execute) count++;
+              }
+            } finally {
+              window.fetch = original;
+            }
+            return count;
+          });
+          console.log(total, "operation forms rendered");
+          assert.ok(total > 1200);
+        }
+        await click("Browse all GitHub tasks");
+        await page
+          .getByLabel("What do you want to do?")
+          .fill("repos/upload-release-asset");
+        await seen("1 matching operation");
+        await click("Releases");
+        await click("Load releases");
+        await page
+          .locator("summary")
+          .filter({ hasText: "Demo release" })
+          .click();
+        await click("Upload asset");
+        await page.getByLabel("Release asset", { exact: true }).setInputFiles({
+          name: "example.bin",
+          mimeType: "application/octet-stream",
+          buffer: Buffer.from([0, 5, 255]),
+        });
+        await click("Preview");
+        await seen("/releases/231/assets?name=example.bin");
+        await click("Overview");
         await click("New issue");
         await page.getByLabel("title", { exact: true }).fill("A new issue");
         await click("Execute");
@@ -132,6 +219,24 @@ try {
         await click("Run GraphQL");
         await seen("HTTP 200");
         assert.equal(writes.shift()[0], "/graphql");
+        await click("Browse GraphQL queries and mutations");
+        await seen("matching fields");
+        await click("Configure field");
+        await click("Prepare query");
+        assert.match(
+          await page.getByLabel("GraphQL document").inputValue(),
+          /viewer \{ login/,
+        );
+        await page.getByLabel("GraphQL operation").selectOption("Mutation");
+        await page
+          .locator('option[value="testChange"]')
+          .waitFor({ state: "attached" });
+        await click("Configure field");
+        await page.getByLabel("title", { exact: true }).fill("Test");
+        await click("Prepare mutation");
+        await click("Run GraphQL");
+        await page.click("#back");
+        assert.equal(writes.length, 0);
         await click("Actions");
         await click("Load actions");
         await seen("Build · completed");

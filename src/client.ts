@@ -77,18 +77,43 @@ export class Session {
     body?: unknown,
     accept = "application/vnd.github+json",
   ) {
-    const url = safePath(path),
+    const asset = body instanceof Blob;
+    const markdown = path === "/markdown/raw" && method === "POST";
+    if (
+      asset &&
+      (method !== "POST" ||
+        !/^\/repos\/[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+\/releases\/\d+\/assets\?/.test(
+          path,
+        ) ||
+        !new URLSearchParams(path.split("?")[1]).get("name"))
+    )
+      throw Error("Expected a GitHub release asset destination");
+    if (markdown && typeof body !== "string")
+      throw Error("Expected Markdown text");
+    const url = asset
+        ? safePath(path).replace(origin, "https://uploads.github.com")
+        : safePath(path),
       token = this.#token;
     if (
       !token ||
       !["GET", "PUT", "PATCH", "POST", "DELETE", "HEAD"].includes(method)
     )
       throw Error("Disconnected or unsupported method");
-    const payload = body === undefined ? undefined : JSON.stringify(body);
+    const payload = asset
+      ? body
+      : markdown
+        ? String(body)
+        : body === undefined
+          ? undefined
+          : JSON.stringify(body);
+    const binary = accept === "application/octet-stream";
     if (
-      [url, decodeURIComponent(url), payload || "", accept].some((x) =>
-        x.includes(token),
-      )
+      [
+        url,
+        decodeURIComponent(url),
+        typeof payload === "string" ? payload : "",
+        accept,
+      ].some((x) => x.includes(token))
     )
       throw Error("Credentials cannot be used as request data");
     const signal = this.#controller.signal,
@@ -103,7 +128,28 @@ export class Session {
         Accept: accept,
         "X-GitHub-Api-Version": "2026-03-10",
       };
-      if (payload) headers["Content-Type"] = "application/json";
+      if (payload !== undefined)
+        headers["Content-Type"] = asset
+          ? "application/octet-stream"
+          : markdown
+            ? "text/plain; charset=utf-8"
+            : "application/json";
+      if (asset) {
+        const decoder = new TextDecoder();
+        let tail = "";
+        for (let offset = 0; offset < body.size; offset += 1048576) {
+          signal.throwIfAborted();
+          const block =
+            tail +
+            decoder.decode(
+              await body.slice(offset, offset + 1048576).arrayBuffer(),
+              { stream: true },
+            );
+          if (block.includes(token))
+            throw Error("Active credential detected in file");
+          tail = block.slice(-token.length);
+        }
+      }
       if (cached?.headers.etag) headers["If-None-Match"] = cached.headers.etag;
       const start = performance.now();
       for (let attempt = 0; ; attempt++) {
@@ -128,7 +174,10 @@ export class Session {
           cache: "no-store",
           credentials: "omit",
           referrerPolicy: "no-referrer",
-          signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
+          signal: AbortSignal.any([
+            signal,
+            AbortSignal.timeout(asset || binary ? 300000 : 30000),
+          ]),
         }).catch(() => {
           throw Error(
             signal.aborted
@@ -147,9 +196,10 @@ export class Session {
           );
           continue;
         }
-        const raw = await response.text();
+        const bytes = binary && response.ok ? await response.blob() : undefined;
+        const raw = bytes ? "" : await response.text();
         signal.throwIfAborted();
-        let data: unknown = raw;
+        let data: unknown = bytes ?? raw;
         try {
           data = JSON.parse(raw);
         } catch {}
@@ -186,7 +236,7 @@ export class Session {
               redact(raw.split(token).join("[redacted]")).slice(0, 800),
           );
         }
-        if (read && h.etag && raw.length < 1500000 && response.ok) {
+        if (!binary && read && h.etag && raw.length < 1500000 && response.ok) {
           if (this.#cache.size >= 12)
             this.#cache.delete(this.#cache.keys().next().value!);
           this.#cache.set(key, result);

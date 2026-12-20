@@ -1,3 +1,6 @@
+import { fieldsFor } from "./fields.js";
+import { section, shortcuts } from "./directory.js";
+import { save } from "./ui.js";
 import {
   el,
   box,
@@ -74,7 +77,7 @@ export async function explore(ctx, root, q) {
               o.title +
               "   " +
               o.path +
-              (o.blocked ? " · " + o.blocked : ""),
+              (o.blocked ? " · " + o.blocked : o.deprecated ? " · legacy" : ""),
             () => open(o),
           ),
         );
@@ -135,33 +138,16 @@ export async function explore(ctx, root, q) {
         ),
       );
     const [owner, repo] = ctx.repo.split("/"),
-      defaults = { owner, repo, username: ctx.user };
-    function field(name, s, required, value = "", desc = "") {
-      const type = [s.type].flat()[0],
-        options = s.enum || (type === "boolean" ? [true, false] : null);
-      const complex =
-        ["array", "object"].includes(type) ||
-        (!type && s.oneOf && !s.oneOf.some((x) => x.type === "string"));
-      let node = options
-        ? select(name, ["", ...options])
-        : input(name, value ?? "", complex || name === "body" ? 4 : 0);
-      if (!options && s.default !== undefined)
-        node.placeholder = "Default · " + String(s.default);
-      const l = label(
-        name + (required ? " *" : "") + (complex ? " (JSON)" : ""),
-        node,
+      defaults = { owner, repo, username: ctx.user, ...ctx.presets };
+    if (o.deprecated)
+      card.append(
+        el(
+          "b",
+          "Legacy operation. GitHub may return 404 or 410 if this endpoint has been retired.",
+        ),
       );
-      l.title = desc;
-      card.append(l);
-      return () => {
-        if (node.value === "") return undefined;
-        const v =
-          complex || ["number", "integer", "boolean"].includes(type)
-            ? JSON.parse(node.value)
-            : node.value;
-        validate(v, s, name);
-        return v;
-      };
+    function field(...args) {
+      return fieldsFor(card, ...args);
     }
     let params = form.params.map((p) => [
       p.name,
@@ -176,7 +162,25 @@ export async function explore(ctx, root, q) {
     const body = form.body,
       fields = [];
     const raw = input("Optional JSON body override", "", 6);
-    if (Object.keys(body).length || form.required) {
+    const asset = o.transport === "asset",
+      markdown = o.transport === "markdown";
+    const file = input("Release asset");
+    file.type = "file";
+    const text = input("Markdown text", "", 8);
+    if (asset) {
+      card.append(
+        label("Choose the release file", file),
+        el(
+          "small",
+          "Binary upload to uploads.github.com. Browser cross-origin rules may prevent this operation.",
+        ),
+      );
+      file.onchange = () => {
+        const name = card.querySelector('[aria-label="name"]');
+        if (name && file.files[0]) name.value = file.files[0].name;
+      };
+    } else if (markdown) card.append(label("Markdown text", text));
+    else if (Object.keys(body).length || form.required) {
       card.append(el("b", "Request body"));
       for (const [name, s] of Object.entries(body.properties || {}))
         fields.push([name, field(name, s, body.required?.includes(name))]);
@@ -196,6 +200,7 @@ export async function explore(ctx, root, q) {
         "application/vnd.github.diff",
         "application/vnd.github.patch",
         "application/vnd.github.raw+json",
+        ...(o.method === "GET" ? ["application/octet-stream"] : []),
       ]);
     const language = select("Example language", [
       "cURL",
@@ -207,6 +212,25 @@ export async function explore(ctx, root, q) {
     function prepare() {
       const p = values(params),
         path = route(o, form, p);
+      if (asset || markdown) {
+        const data = asset ? file.files[0] : text.value;
+        if (!data) throw Error("Supply the request content");
+        if (markdown && new Blob([data]).size > 400 * 1024)
+          throw Error("Markdown exceeds 400 KB");
+        const summary = asset
+          ? "Upload to https://uploads.github.com" +
+            path +
+            "\n" +
+            data.name +
+            " · " +
+            data.size +
+            " bytes"
+          : "Render Markdown\n" + data;
+        if (redact(summary) !== summary)
+          throw Error("Remove credentials from the request");
+        preview.textContent = summary;
+        return { path, data, summary, target: p.repo || ctx.user };
+      }
       let data = raw.value.trim() ? JSON.parse(raw.value) : values(fields);
       if (!raw.value.trim() && !Object.keys(data).length && !form.required)
         data = undefined;
@@ -242,6 +266,15 @@ export async function explore(ctx, root, q) {
         if (!(await approve(String(target), summary + extra))) return;
       }
       const r = await ctx.api.request(path, o.method, data, media);
+      if (r.data instanceof Blob) {
+        out.replaceChildren(
+          el("b", "HTTP " + r.status + " · " + r.data.size + " bytes"),
+          btn("Save binary response", () =>
+            save("github-response.bin", r.data),
+          ),
+        );
+        return;
+      }
       display(out, r);
       out.prepend(
         el(
@@ -277,14 +310,18 @@ export async function explore(ctx, root, q) {
       row(
         btn("Preview", prepare),
         btn("Execute", execute, "primary"),
-        language,
-        btn("Copy example", async () => {
-          const { path, data } = prepare();
-          await navigator.clipboard.writeText(
-            example(language.value, o.method, path, data),
-          );
-          notice("Copied without authentication");
-        }),
+        ...(asset || markdown
+          ? []
+          : [
+              language,
+              btn("Copy example", async () => {
+                const { path, data } = prepare();
+                await navigator.clipboard.writeText(
+                  example(language.value, o.method, path, data),
+                );
+                notice("Copied without authentication");
+              }),
+            ]),
       ),
       preview,
       out,
@@ -405,6 +442,10 @@ export function graphql(ctx, root) {
       );
   }
   root.append(
+    btn("Browse GraphQL queries and mutations", async () => {
+      const builder = await import("./graph.js");
+      await builder.build(ctx, root, query, vars);
+    }),
     box(
       t,
       label("Query or mutation", query),
@@ -419,4 +460,99 @@ export function graphql(ctx, root) {
     ),
     out,
   );
+}
+
+export async function directory(ctx, root) {
+  const ops = (registry ??= (await json("coverage")).operations);
+  const search = input("What do you want to do?"),
+    method = select("Task type", [
+      "All tasks",
+      "Read",
+      "Change",
+      "Fine-grained listed",
+      "Legacy",
+      "Other authentication",
+    ]),
+    grid = el("div", null, "grid directory"),
+    count = el("small");
+  const go = (o) => ctx.go("REST explorer", o.id);
+  const common = el("div", null, "grid directory");
+  for (const [title, ids] of Object.entries(shortcuts)) {
+    const items = ids.map((id) => ops.find((o) => o.id === id)).filter(Boolean);
+    common.append(
+      box(el("h3", title), ...items.map((o) => btn(o.title, () => go(o)))),
+    );
+  }
+  root.append(
+    el(
+      "p",
+      "Choose a task to open its form. Check the repository and permissions before submitting. Changes require review.",
+    ),
+    row(search, method),
+    count,
+    common,
+    grid,
+  );
+  function render() {
+    const terms = search.value.trim().toLowerCase().split(/\s+/);
+    common.hidden = !!search.value || method.selectedIndex !== 0;
+    const groups = new Map();
+    let hits = 0;
+    for (const o of ops) {
+      const title = section(o),
+        read = o.method === "GET" || o.method === "HEAD";
+      if (
+        ![
+          true,
+          read && !o.blocked,
+          !read && !o.blocked,
+          o.fineGrained,
+          o.deprecated,
+          o.blocked,
+        ][method.selectedIndex]
+      )
+        continue;
+      const keywords = [title, o.title, o.id, o.method, o.path, o.permissions]
+        .join(" ")
+        .toLowerCase();
+      if (!terms.every((t) => keywords.includes(t))) continue;
+      if (!groups.has(title)) groups.set(title, []);
+      groups.get(title).push(o);
+      hits++;
+    }
+    count.textContent =
+      hits +
+      " matching operations · " +
+      ops.filter((o) => o.dynamic).length +
+      " forms · permissions depend on token and target";
+    grid.replaceChildren();
+    for (const [title, items] of [...groups].sort(([a], [b]) =>
+      a.localeCompare(b),
+    )) {
+      const group = el("details", null, "nested"),
+        list = el("div", null, "list");
+      group.append(el("summary", title + " · " + items.length), list);
+      group.ontoggle = () => {
+        if (group.open && !list.childElementCount)
+          for (const o of items)
+            list.append(
+              btn(
+                o.method + " · " + o.title + (o.deprecated ? " (legacy)" : ""),
+                () => go(o),
+              ),
+            );
+      };
+      group.open = hits <= 40;
+      grid.append(group);
+    }
+    if (!hits)
+      grid.append(
+        el(
+          "p",
+          "No matching REST operations. Try a shorter search or use the GraphQL builder.",
+        ),
+      );
+  }
+  search.oninput = method.onchange = render;
+  render();
 }

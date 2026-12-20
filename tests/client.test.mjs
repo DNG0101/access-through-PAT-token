@@ -144,3 +144,68 @@ test("batch planner limits targets and maps variables", () => {
     ["Test a/b", "Test c/d"],
   );
 });
+test("only release asset uploads use the separate GitHub uploads origin", async () => {
+  const s = session(),
+    path = "/repos/alex/demo/releases/3/assets?name=data.bin";
+  const file = new Blob([new Uint8Array([0, 255, 42])]);
+  assert.throws(() => s.request("/user", "POST", file));
+  assert.throws(() =>
+    s.request("/repos/a/../releases/3/assets?name=x", "POST", file),
+  );
+  let count = 0;
+  global.fetch = async (url, o) => {
+    count++;
+    assert.equal(url, "https://uploads.github.com" + path);
+    assert.equal(o.redirect, "error");
+    assert.equal(o.headers["Content-Type"], "application/octet-stream");
+    assert.deepEqual(
+      [...new Uint8Array(await o.body.arrayBuffer())],
+      [0, 255, 42],
+    );
+    return Response.json({ id: 5 });
+  };
+  await s.request(path, "POST", file);
+  await assert.rejects(
+    s.request(path, "POST", new Blob([token])),
+    /credential/,
+  );
+  assert.equal(count, 1);
+});
+test("raw Markdown and binary downloads keep exact bytes", async () => {
+  global.fetch = async (url, o) => {
+    if (o.method === "GET") return new Response(new Uint8Array([0, 255]));
+    assert.equal(o.body, "**demo**");
+    assert.match(o.headers["Content-Type"], /text\/plain/);
+    return new Response("<b>demo</b>");
+  };
+  const s = session();
+  assert.equal(
+    (await s.request("/markdown/raw", "POST", "**demo**")).data,
+    "<b>demo</b>",
+  );
+  const r = await s.request(
+    "/repos/alex/demo/releases/assets/3",
+    "GET",
+    undefined,
+    "application/octet-stream",
+  );
+  assert.deepEqual([...new Uint8Array(await r.data.arrayBuffer())], [0, 255]);
+});
+import { bytesToBase64, branchName } from "../dist/forms.js";
+test("binary upload chunks and Git branch validation", () => {
+  const bytes = Uint8Array.from({ length: 100001 }, (_, i) => i % 256);
+  assert.equal(bytesToBase64(bytes), Buffer.from(bytes).toString("base64"));
+  assert.equal(branchName("feature/demo"), "refs/heads/feature/demo");
+  for (let bad of [
+    "",
+    "x..y",
+    "a/.b",
+    "a.lock",
+    "a:b",
+    "a//b",
+    "a b",
+    "a?b",
+    "x[1]",
+  ])
+    assert.throws(() => branchName(bad));
+});

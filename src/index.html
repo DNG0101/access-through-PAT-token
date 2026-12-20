@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; connect-src 'self' https://api.github.com; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' https://avatars.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; connect-src 'self' https://api.github.com https://uploads.github.com; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' https://avatars.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="no-referrer" />
     <title>GitHub Universal Control Center</title>
@@ -43,8 +43,9 @@
           </button>
         </form>
         <aside>
-          Sent directly to <strong>api.github.com</strong>. Held in memory until
-          you disconnect, reload or remain idle for 15 minutes. Extensions and
+          Sent directly to <strong>api.github.com</strong> and, only for release
+          uploads, <strong>uploads.github.com</strong>. Held in memory until you
+          disconnect, reload or remain idle for 15 minutes. Extensions and
           compromised deployments can read tokens. Review the
           <a
             href="https://github.com/DNG0101/PAT"

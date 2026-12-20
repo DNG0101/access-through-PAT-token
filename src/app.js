@@ -1,3 +1,4 @@
+import { actions, selection } from "./directory.js";
 import { Session, redact } from "./client.js";
 import {
   $,
@@ -153,6 +154,7 @@ $("#connect").onsubmit = async (e) => {
     nav.append(profile);
     for (let name of [
       "Overview",
+      "All tasks",
       "Repositories",
       "Files & data",
       "Actions",
@@ -254,11 +256,11 @@ const groups = {
   Gists: "gists",
   Notifications: "notifications",
 };
-async function go(name, arg = "") {
+async function go(name, arg = "", presets = {}) {
   if (!leave() || !context) return;
   dirty = false;
   previous = picker.value;
-  const ctx = { ...context },
+  const ctx = { ...context, presets },
     repo = ctx.repo,
     info = ctx.info,
     s = ctx.api;
@@ -266,6 +268,8 @@ async function go(name, arg = "") {
     b.classList.toggle("active", b.textContent === name);
   const pageRoot = el("div", null, "list");
   work.replaceChildren(el("h2", name), pageRoot);
+  if (name === "All tasks")
+    return (await import("./explorer.js")).directory(ctx, pageRoot);
   if (name === "Overview") {
     let grid = el("div", null, "grid"),
       org = el("p", orgs.join(", ") || "Unavailable");
@@ -291,6 +295,18 @@ async function go(name, arg = "") {
       ),
     );
     pageRoot.append(
+      row(
+        btn("Browse all GitHub tasks", () => go("All tasks"), "primary"),
+        btn("GraphQL builder", () => go("GraphQL")),
+        btn("Refresh repositories", async () => {
+          const current = picker.value;
+          page = 1;
+          await loadRepos();
+          if (repos.some((r) => r.full_name === current))
+            picker.value = current;
+          await go("Overview");
+        }),
+      ),
       grid,
       row(
         btn(
@@ -453,6 +469,15 @@ async function go(name, arg = "") {
           ),
           el("pre", redact(fmt(x))),
         );
+        const options = actions[name] || [];
+        if (options.length)
+          d.append(
+            row(
+              ...options.map(([title, id]) =>
+                btn(title, () => go("REST explorer", id, selection(name, x))),
+              ),
+            ),
+          );
         out.append(d);
       }
     }

@@ -64,6 +64,7 @@ const clean = (x, depth = 0) => {
     "minimum",
     "maximum",
     "minLength",
+    "description",
     "maxLength",
     "format",
   ])
@@ -106,9 +107,15 @@ for (const [path, group] of Object.entries(s.paths))
       }));
     const req = resolve(x.requestBody),
       body = clean(req?.content?.["application/json"]?.schema);
-    const blocked = x.deprecated
-      ? "Deprecated"
-      : x.servers || (req && !req.content["application/json"])
+    const transport =
+      id === "repos/upload-release-asset"
+        ? "asset"
+        : id === "markdown/render-raw"
+          ? "markdown"
+          : "json";
+    const blocked =
+      transport === "json" &&
+      (x.servers || (req && !req.content["application/json"]))
         ? "Requires alternative transport"
         : /^\/(app\/|app$|applications\/|app-manifests\/|login\/)/.test(path)
           ? "Requires other authentication"
@@ -138,6 +145,8 @@ for (const [path, group] of Object.entries(s.paths))
       title: x.summary,
       docs: x.externalDocs?.url,
       blocked,
+      transport,
+      deprecated: !!x.deprecated,
       permissions:
         [...new Set(required || [])].join(" / ") ||
         "Check endpoint documentation",
@@ -152,7 +161,7 @@ for (const [path, group] of Object.entries(s.paths))
         "repos/get-content",
         "repos/create-or-update-file-contents",
         "repos/delete-file",
-        "actions/list-workflow-runs",
+        "actions/list-workflow-runs-for-repo",
         "repos/get-pages",
         "issues/list-for-repo",
         "pulls/list",
@@ -161,7 +170,7 @@ for (const [path, group] of Object.entries(s.paths))
         ? "registry checks only"
         : "registry and URL construction",
       live: "not tested",
-      status: blocked || "Not yet verified",
+      status: blocked || (x.deprecated ? "Deprecated" : "Not yet verified"),
       hash: createHash("sha256")
         .update(JSON.stringify(x))
         .update(JSON.stringify(form))
@@ -188,7 +197,7 @@ if (update || !fs.existsSync("catalog.json")) {
     changed: ops
       .filter((o) => old[o.id] && old[o.id] !== o.hash)
       .map((o) => o.id),
-    deprecated: ops.filter((o) => o.blocked === "Deprecated").map((o) => o.id),
+    deprecated: ops.filter((o) => o.deprecated).map((o) => o.id),
   });
   write("pin.json", pin);
   write("catalog.json", JSON.stringify(snapshot, null, 2));

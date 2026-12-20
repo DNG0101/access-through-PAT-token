@@ -44,3 +44,25 @@ test("every dynamic form resolves to an approved API URL", () => {
     );
   }
 });
+import { section, actions, shortcuts } from "../dist/directory.js";
+test("all documented fine-grained operations have a reachable form", () => {
+  const supported = operations.filter((o) => o.fineGrained);
+  assert.ok(supported.length > 1000);
+  for (const op of supported) {
+    assert.ok(op.dynamic, op.id);
+    assert.ok(section(op));
+  }
+});
+test("quick actions and contextual buttons point to active forms", () => {
+  const all = [
+    ...Object.values(shortcuts).flat(),
+    ...Object.values(actions)
+      .flat()
+      .map((x) => x[1]),
+  ];
+  for (const id of all)
+    assert.ok(
+      operations.find((o) => o.id === id && o.dynamic),
+      id,
+    );
+});
