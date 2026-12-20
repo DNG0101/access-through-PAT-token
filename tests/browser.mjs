@@ -61,6 +61,27 @@ try {
               },
             ],
             "/user/orgs": [],
+            "/repos/alex/demo/actions/workflows": {
+              total_count: 1,
+              workflows: [
+                {
+                  id: 10,
+                  path: ".github/workflows/report.yml",
+                  name: "Report",
+                  state: "active",
+                },
+              ],
+            },
+            "/repos/alex/demo/contents/.github/workflows/report.yml": {
+              sha: "abc",
+              content: Buffer.from(
+                "on:\n  workflow_dispatch:\n    inputs:\n      region:\n        description: Region\n        required: true",
+              ).toString("base64"),
+            },
+            "/repos/alex/demo/actions/secrets/public-key": {
+              key_id: "fixture",
+              key: Buffer.from([9, ...Array(31).fill(0)]).toString("base64"),
+            },
             "/repos/alex/demo/contents": [
               { name: "test.txt", type: "file", size: 3, path: "test.txt" },
             ],
@@ -130,6 +151,49 @@ try {
             () => document.documentElement.scrollWidth <= innerWidth,
           ),
         );
+        await click("Automation");
+        await click("Add step");
+        await click("Dry run");
+        await seen("/repos/alex/demo");
+        assert.equal(writes.length, 0);
+        await click("Backups");
+        const waitDownload = page.waitForEvent("download");
+        await click("Export JSON");
+        const downloaded = await waitDownload;
+        await page
+          .getByLabel("Backup JSON")
+          .setInputFiles({
+            name: "backup.json",
+            mimeType: "application/json",
+            buffer: fs.readFileSync(await downloaded.path()),
+          });
+        await click("Preview restore");
+        await seen("Source alex/demo");
+        if (fs.existsSync("dist/extras.js")) {
+          await click("Actions");
+          await click("Browse workflow files");
+          await click("Report · active");
+          await page.getByLabel("Region *").fill("India");
+          await click("Review dispatch");
+          await page.fill("#confirm", "alex/demo");
+          await page.click("#apply");
+          await seen("Dispatch accepted");
+          assert.equal(writes.shift()[1].inputs.region, "India");
+          await click("Secrets");
+          await page.getByLabel("Secret name").fill("DEMO");
+          await page.getByLabel("Secret value").fill("fictional value");
+          await click("Encrypt and save");
+          await page.fill("#confirm", "DEMO");
+          await page.click("#apply");
+          await seen("HTTP 200");
+          const request = writes.shift()[1];
+          assert.equal(request.key_id, "fixture");
+          assert.ok(
+            request.encrypted_value &&
+              !JSON.stringify(request).includes("fictional value"),
+          );
+          assert.equal(await page.getByLabel("Secret value").inputValue(), "");
+        }
         await click("Disconnect");
         assert.equal(await page.locator("#work").innerText(), "");
         assert.ok(

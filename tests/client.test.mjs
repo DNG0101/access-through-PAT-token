@@ -132,3 +132,15 @@ test(
     );
   },
 );
+import { planFor } from "../dist/planner.js";
+test("batch planner limits targets and maps variables", () => {
+  assert.throws(() => planFor(Array(21).fill("x/y"), [{}]));
+  assert.throws(() => planFor(["../demo"], [{ action: "Repository details" }]));
+  assert.deepEqual(
+    planFor(
+      ["a/b", "c/d"],
+      [{ action: "Create issue", argument: "Test {repo}" }],
+    ).map((x) => x.body.title),
+    ["Test a/b", "Test c/d"],
+  );
+});

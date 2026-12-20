@@ -84,6 +84,7 @@ fs.unlinkSync("dist/client.ts");
 let ops = [],
   forms = {},
   seen = new Set();
+const permissionIndex = JSON.parse(read("permissions.json"));
 for (const [path, group] of Object.entries(s.paths))
   for (const [verb, x] of Object.entries(group)) {
     if (!["get", "head", "post", "put", "patch", "delete"].includes(verb))
@@ -128,6 +129,7 @@ for (const [path, group] of Object.entries(s.paths))
       ),
     };
     (forms[category] ??= {})[id] = form;
+    const required = permissionIndex.map[method + " " + path];
     ops.push({
       id,
       path,
@@ -136,8 +138,11 @@ for (const [path, group] of Object.entries(s.paths))
       title: x.summary,
       docs: x.externalDocs?.url,
       blocked,
-      permissions: "Unverified · " + (writeOp ? "write" : "read"),
-      pat: blocked || "unverified",
+      permissions:
+        [...new Set(required || [])].join(" / ") ||
+        "Check endpoint documentation",
+      fineGrained: !!required,
+      pat: blocked || (required ? "Fine-grained listed" : "unverified"),
       browser: blocked || "subject to CORS",
       risk: writeOp ? "confirmation required" : "read",
       dynamic: !blocked,
@@ -165,6 +170,7 @@ if (ops.length < 900) throw Error("Incomplete registry");
 for (let [k, v] of Object.entries(forms)) write("dist/" + k + ".json", v);
 write("dist/coverage.json", {
   pin,
+  permissionsRevision: permissionIndex.source,
   total: ops.length,
   dynamic: ops.filter((o) => o.dynamic).length,
   operations: ops,

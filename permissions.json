@@ -1,0 +1,3216 @@
+{
+  "source": "92b5c4d58ad626ce9babb7aef4e37f687f76f1ca",
+  "map": {
+    "GET /organizations/{org}/actions/cache/retention-limit": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PUT /organizations/{org}/actions/cache/retention-limit": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /organizations/{org}/actions/cache/storage-limit": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PUT /organizations/{org}/actions/cache/storage-limit": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/actions/cache/usage": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "GET /orgs/{org}/actions/cache/usage-by-repository": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "GET /orgs/{org}/actions/hosted-runners": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "POST /orgs/{org}/actions/hosted-runners": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/actions/hosted-runners/images/custom": [
+      "Organization permissions for \"Hosted runner custom images\" · read"
+    ],
+    "GET /orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}": [
+      "Organization permissions for \"Hosted runner custom images\" · read"
+    ],
+    "DELETE /orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}": [
+      "Organization permissions for \"Hosted runner custom images\" · write"
+    ],
+    "GET /orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}/versions": [
+      "Organization permissions for \"Hosted runner custom images\" · read"
+    ],
+    "GET /orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}/versions/{version}": [
+      "Organization permissions for \"Hosted runner custom images\" · read"
+    ],
+    "DELETE /orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}/versions/{version}": [
+      "Organization permissions for \"Hosted runner custom images\" · write"
+    ],
+    "GET /orgs/{org}/actions/hosted-runners/images/github-owned": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "GET /orgs/{org}/actions/hosted-runners/images/partner": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "GET /orgs/{org}/actions/hosted-runners/limits": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "GET /orgs/{org}/actions/hosted-runners/machine-sizes": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "GET /orgs/{org}/actions/hosted-runners/platforms": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "GET /orgs/{org}/actions/hosted-runners/{hosted_runner_id}": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PATCH /orgs/{org}/actions/hosted-runners/{hosted_runner_id}": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "DELETE /orgs/{org}/actions/hosted-runners/{hosted_runner_id}": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/actions/oidc/customization/properties/repo": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "POST /orgs/{org}/actions/oidc/customization/properties/repo": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "DELETE /orgs/{org}/actions/oidc/customization/properties/repo/{custom_property_name}": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/actions/oidc/customization/sub": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PUT /orgs/{org}/actions/oidc/customization/sub": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/actions/permissions": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PUT /orgs/{org}/actions/permissions": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/actions/permissions/artifact-and-log-retention": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PUT /orgs/{org}/actions/permissions/artifact-and-log-retention": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/actions/permissions/fork-pr-contributor-approval": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PUT /orgs/{org}/actions/permissions/fork-pr-contributor-approval": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/actions/permissions/fork-pr-workflows-private-repos": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PUT /orgs/{org}/actions/permissions/fork-pr-workflows-private-repos": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/actions/permissions/repositories": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PUT /orgs/{org}/actions/permissions/repositories": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "PUT /orgs/{org}/actions/permissions/repositories/{repository_id}": [
+      "Organization permissions for \"Administration\" · write (check additional requirements)"
+    ],
+    "DELETE /orgs/{org}/actions/permissions/repositories/{repository_id}": [
+      "Organization permissions for \"Administration\" · write (check additional requirements)"
+    ],
+    "GET /orgs/{org}/actions/permissions/selected-actions": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PUT /orgs/{org}/actions/permissions/selected-actions": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/actions/permissions/self-hosted-runners": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PUT /orgs/{org}/actions/permissions/self-hosted-runners": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/actions/permissions/self-hosted-runners/repositories": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PUT /orgs/{org}/actions/permissions/self-hosted-runners/repositories": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "PUT /orgs/{org}/actions/permissions/self-hosted-runners/repositories/{repository_id}": [
+      "Organization permissions for \"Administration\" · write (check additional requirements)"
+    ],
+    "DELETE /orgs/{org}/actions/permissions/self-hosted-runners/repositories/{repository_id}": [
+      "Organization permissions for \"Administration\" · write (check additional requirements)"
+    ],
+    "GET /orgs/{org}/actions/permissions/workflow": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PUT /orgs/{org}/actions/permissions/workflow": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/actions/policies": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "POST /orgs/{org}/actions/policies": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/actions/policies/{policy_id}": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "PUT /orgs/{org}/actions/policies/{policy_id}": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "DELETE /orgs/{org}/actions/policies/{policy_id}": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/actions/runner-groups": [
+      "Organization permissions for \"Self-hosted runners\" · read"
+    ],
+    "POST /orgs/{org}/actions/runner-groups": [
+      "Organization permissions for \"Self-hosted runners\" · write"
+    ],
+    "GET /orgs/{org}/actions/runner-groups/{runner_group_id}": [
+      "Organization permissions for \"Self-hosted runners\" · read"
+    ],
+    "PATCH /orgs/{org}/actions/runner-groups/{runner_group_id}": [
+      "Organization permissions for \"Self-hosted runners\" · write"
+    ],
+    "DELETE /orgs/{org}/actions/runner-groups/{runner_group_id}": [
+      "Organization permissions for \"Self-hosted runners\" · write"
+    ],
+    "GET /orgs/{org}/actions/runner-groups/{runner_group_id}/hosted-runners": [
+      "Organization permissions for \"Self-hosted runners\" · read"
+    ],
+    "GET /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories": [
+      "Organization permissions for \"Self-hosted runners\" · read"
+    ],
+    "PUT /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories": [
+      "Organization permissions for \"Self-hosted runners\" · write"
+    ],
+    "PUT /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories/{repository_id}": [
+      "Organization permissions for \"Self-hosted runners\" · write (check additional requirements)"
+    ],
+    "DELETE /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories/{repository_id}": [
+      "Organization permissions for \"Self-hosted runners\" · write (check additional requirements)"
+    ],
+    "GET /orgs/{org}/actions/runner-groups/{runner_group_id}/runners": [
+      "Organization permissions for \"Self-hosted runners\" · read"
+    ],
+    "PUT /orgs/{org}/actions/runner-groups/{runner_group_id}/runners": [
+      "Organization permissions for \"Self-hosted runners\" · write"
+    ],
+    "PUT /orgs/{org}/actions/runner-groups/{runner_group_id}/runners/{runner_id}": [
+      "Organization permissions for \"Self-hosted runners\" · write"
+    ],
+    "DELETE /orgs/{org}/actions/runner-groups/{runner_group_id}/runners/{runner_id}": [
+      "Organization permissions for \"Self-hosted runners\" · write"
+    ],
+    "GET /orgs/{org}/actions/runners": [
+      "Organization permissions for \"Self-hosted runners\" · read"
+    ],
+    "GET /orgs/{org}/actions/runners/deprecations/{version}": [
+      "Organization permissions for \"Self-hosted runners\" · read"
+    ],
+    "GET /orgs/{org}/actions/runners/downloads": [
+      "Organization permissions for \"Self-hosted runners\" · read"
+    ],
+    "POST /orgs/{org}/actions/runners/generate-jitconfig": [
+      "Organization permissions for \"Self-hosted runners\" · write"
+    ],
+    "POST /orgs/{org}/actions/runners/registration-token": [
+      "Organization permissions for \"Self-hosted runners\" · write"
+    ],
+    "POST /orgs/{org}/actions/runners/remove-token": [
+      "Organization permissions for \"Self-hosted runners\" · write"
+    ],
+    "GET /orgs/{org}/actions/runners/{runner_id}": [
+      "Organization permissions for \"Self-hosted runners\" · read"
+    ],
+    "DELETE /orgs/{org}/actions/runners/{runner_id}": [
+      "Organization permissions for \"Self-hosted runners\" · write"
+    ],
+    "GET /orgs/{org}/actions/runners/{runner_id}/labels": [
+      "Organization permissions for \"Self-hosted runners\" · read"
+    ],
+    "POST /orgs/{org}/actions/runners/{runner_id}/labels": [
+      "Organization permissions for \"Self-hosted runners\" · write"
+    ],
+    "PUT /orgs/{org}/actions/runners/{runner_id}/labels": [
+      "Organization permissions for \"Self-hosted runners\" · write"
+    ],
+    "DELETE /orgs/{org}/actions/runners/{runner_id}/labels": [
+      "Organization permissions for \"Self-hosted runners\" · write"
+    ],
+    "DELETE /orgs/{org}/actions/runners/{runner_id}/labels/{name}": [
+      "Organization permissions for \"Self-hosted runners\" · write"
+    ],
+    "GET /orgs/{org}/actions/secrets": [
+      "Organization permissions for \"Secrets\" · read"
+    ],
+    "GET /orgs/{org}/actions/secrets/public-key": [
+      "Organization permissions for \"Secrets\" · read"
+    ],
+    "GET /orgs/{org}/actions/secrets/{secret_name}": [
+      "Organization permissions for \"Secrets\" · read"
+    ],
+    "PUT /orgs/{org}/actions/secrets/{secret_name}": [
+      "Organization permissions for \"Secrets\" · write"
+    ],
+    "DELETE /orgs/{org}/actions/secrets/{secret_name}": [
+      "Organization permissions for \"Secrets\" · write"
+    ],
+    "GET /orgs/{org}/actions/secrets/{secret_name}/repositories": [
+      "Organization permissions for \"Secrets\" · read"
+    ],
+    "PUT /orgs/{org}/actions/secrets/{secret_name}/repositories": [
+      "Organization permissions for \"Secrets\" · write"
+    ],
+    "PUT /orgs/{org}/actions/secrets/{secret_name}/repositories/{repository_id}": [
+      "Organization permissions for \"Secrets\" · write (check additional requirements)"
+    ],
+    "DELETE /orgs/{org}/actions/secrets/{secret_name}/repositories/{repository_id}": [
+      "Organization permissions for \"Secrets\" · write (check additional requirements)"
+    ],
+    "GET /orgs/{org}/actions/variables": [
+      "Organization permissions for \"Variables\" · read"
+    ],
+    "POST /orgs/{org}/actions/variables": [
+      "Organization permissions for \"Variables\" · write"
+    ],
+    "GET /orgs/{org}/actions/variables/{name}": [
+      "Organization permissions for \"Variables\" · read"
+    ],
+    "PATCH /orgs/{org}/actions/variables/{name}": [
+      "Organization permissions for \"Variables\" · write"
+    ],
+    "DELETE /orgs/{org}/actions/variables/{name}": [
+      "Organization permissions for \"Variables\" · write"
+    ],
+    "GET /orgs/{org}/actions/variables/{name}/repositories": [
+      "Organization permissions for \"Variables\" · read"
+    ],
+    "PUT /orgs/{org}/actions/variables/{name}/repositories": [
+      "Organization permissions for \"Variables\" · write"
+    ],
+    "PUT /orgs/{org}/actions/variables/{name}/repositories/{repository_id}": [
+      "Organization permissions for \"Variables\" · write (check additional requirements)"
+    ],
+    "DELETE /orgs/{org}/actions/variables/{name}/repositories/{repository_id}": [
+      "Organization permissions for \"Variables\" · write (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/actions/artifacts": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/actions/artifacts/{artifact_id}": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "DELETE /repos/{owner}/{repo}/actions/artifacts/{artifact_id}": [
+      "Repository permissions for \"Actions\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/artifacts/{artifact_id}/{archive_format}": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/actions/cache/retention-limit": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/actions/cache/retention-limit": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/cache/storage-limit": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/actions/cache/storage-limit": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/cache/usage": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/actions/caches": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "DELETE /repos/{owner}/{repo}/actions/caches": [
+      "Repository permissions for \"Actions\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/actions/caches/{cache_id}": [
+      "Repository permissions for \"Actions\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/concurrency_groups": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/actions/concurrency_groups/{concurrency_group_name}": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/actions/jobs/{job_id}": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/actions/jobs/{job_id}/logs": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/actions/jobs/{job_id}/rerun": [
+      "Repository permissions for \"Actions\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/jobs/{job_id}/steps/{step_number}/logs": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/actions/oidc/customization/sub": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/actions/oidc/customization/sub": [
+      "Repository permissions for \"Actions\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/organization-secrets": [
+      "Repository permissions for \"Secrets\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/actions/organization-variables": [
+      "Repository permissions for \"Variables\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/actions/permissions": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/actions/permissions": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/permissions/access": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/actions/permissions/access": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/permissions/artifact-and-log-retention": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/actions/permissions/artifact-and-log-retention": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/permissions/fork-pr-contributor-approval": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/actions/permissions/fork-pr-contributor-approval": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/permissions/fork-pr-workflows-private-repos": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/actions/permissions/fork-pr-workflows-private-repos": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/permissions/selected-actions": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/actions/permissions/selected-actions": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/permissions/workflow": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/actions/permissions/workflow": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/policies": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/actions/policies": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/policies/{policy_id}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "PUT /repos/{owner}/{repo}/actions/policies/{policy_id}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/actions/policies/{policy_id}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/runners": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/actions/runners/deprecations/{version}": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/actions/runners/downloads": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/actions/runners/generate-jitconfig": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/actions/runners/registration-token": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/actions/runners/remove-token": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/runners/{runner_id}": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "DELETE /repos/{owner}/{repo}/actions/runners/{runner_id}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/runners/{runner_id}/labels": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/actions/runners/{runner_id}/labels": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "PUT /repos/{owner}/{repo}/actions/runners/{runner_id}/labels": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/actions/runners/{runner_id}/labels": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/actions/runners/{runner_id}/labels/{name}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/runs": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/actions/runs/{run_id}": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "DELETE /repos/{owner}/{repo}/actions/runs/{run_id}": [
+      "Repository permissions for \"Actions\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/runs/{run_id}/approvals": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/actions/runs/{run_id}/approve": [
+      "Repository permissions for \"Actions\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/runs/{run_id}/artifacts": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/actions/runs/{run_id}/attempts/{attempt_number}": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/actions/runs/{run_id}/attempts/{attempt_number}/jobs": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/actions/runs/{run_id}/attempts/{attempt_number}/logs": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/actions/runs/{run_id}/cancel": [
+      "Repository permissions for \"Actions\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/runs/{run_id}/concurrency_groups": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/actions/runs/{run_id}/force-cancel": [
+      "Repository permissions for \"Actions\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/runs/{run_id}/jobs": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/actions/runs/{run_id}/logs": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "DELETE /repos/{owner}/{repo}/actions/runs/{run_id}/logs": [
+      "Repository permissions for \"Actions\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments": [
+      "Repository permissions for \"Deployments\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/actions/runs/{run_id}/rerun": [
+      "Repository permissions for \"Actions\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/actions/runs/{run_id}/rerun-failed-jobs": [
+      "Repository permissions for \"Actions\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/runs/{run_id}/timing": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/actions/secrets": [
+      "Repository permissions for \"Secrets\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/actions/secrets/public-key": [
+      "Repository permissions for \"Secrets\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/actions/secrets/{secret_name}": [
+      "Repository permissions for \"Secrets\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/actions/secrets/{secret_name}": [
+      "Repository permissions for \"Secrets\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/actions/secrets/{secret_name}": [
+      "Repository permissions for \"Secrets\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/variables": [
+      "Repository permissions for \"Variables\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/actions/variables": [
+      "Repository permissions for \"Variables\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/variables/{name}": [
+      "Repository permissions for \"Variables\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/actions/variables/{name}": [
+      "Repository permissions for \"Variables\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/actions/variables/{name}": [
+      "Repository permissions for \"Variables\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/workflows": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/actions/workflows/{workflow_id}": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/actions/workflows/{workflow_id}/disable": [
+      "Repository permissions for \"Actions\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches": [
+      "Repository permissions for \"Actions\" · write"
+    ],
+    "PUT /repos/{owner}/{repo}/actions/workflows/{workflow_id}/enable": [
+      "Repository permissions for \"Actions\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/actions/workflows/{workflow_id}/runs": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/actions/workflows/{workflow_id}/timing": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/environments/{environment_name}/secrets": [
+      "Repository permissions for \"Environments\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/environments/{environment_name}/secrets/public-key": [
+      "Repository permissions for \"Environments\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}": [
+      "Repository permissions for \"Environments\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}": [
+      "Repository permissions for \"Environments\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}": [
+      "Repository permissions for \"Environments\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/environments/{environment_name}/variables": [
+      "Repository permissions for \"Environments\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/environments/{environment_name}/variables": [
+      "Repository permissions for \"Environments\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/environments/{environment_name}/variables/{name}": [
+      "Repository permissions for \"Environments\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/environments/{environment_name}/variables/{name}": [
+      "Repository permissions for \"Environments\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/environments/{environment_name}/variables/{name}": [
+      "Repository permissions for \"Environments\" · write"
+    ],
+    "GET /events": [],
+    "GET /feeds": [],
+    "GET /networks/{owner}/{repo}/events": [],
+    "GET /orgs/{org}/events": [],
+    "GET /repos/{owner}/{repo}/events": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/stargazers": [
+      "Repository permissions for \"Contents\" · write (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/stargazers/count": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/stargazers/history": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/subscribers": [
+      "Repository permissions for \"Contents\" · write (check additional requirements)"
+    ],
+    "GET /user/starred": [
+      "User permissions for \"Starring\" · read"
+    ],
+    "GET /user/starred/{owner}/{repo}": [
+      "User permissions for \"Starring\" · read (check additional requirements)"
+    ],
+    "PUT /user/starred/{owner}/{repo}": [
+      "User permissions for \"Starring\" · write (check additional requirements)"
+    ],
+    "DELETE /user/starred/{owner}/{repo}": [
+      "User permissions for \"Starring\" · write (check additional requirements)"
+    ],
+    "GET /user/subscriptions": [
+      "User permissions for \"Watching\" · read"
+    ],
+    "GET /users/{username}/events": [],
+    "GET /users/{username}/events/orgs/{org}": [
+      "Organization permissions for \"Events\" · read"
+    ],
+    "GET /users/{username}/events/public": [],
+    "GET /users/{username}/received_events": [],
+    "GET /users/{username}/received_events/public": [],
+    "GET /users/{username}/starred": [
+      "User permissions for \"Starring\" · read"
+    ],
+    "GET /users/{username}/subscriptions": [
+      "User permissions for \"Watching\" · read"
+    ],
+    "GET /orgs/{org}/agents/secrets": [
+      "Organization permissions for \"Agent secrets\" · read"
+    ],
+    "GET /orgs/{org}/agents/secrets/public-key": [
+      "Organization permissions for \"Agent secrets\" · read"
+    ],
+    "GET /orgs/{org}/agents/secrets/{secret_name}": [
+      "Organization permissions for \"Agent secrets\" · read"
+    ],
+    "PUT /orgs/{org}/agents/secrets/{secret_name}": [
+      "Organization permissions for \"Agent secrets\" · write"
+    ],
+    "DELETE /orgs/{org}/agents/secrets/{secret_name}": [
+      "Organization permissions for \"Agent secrets\" · write"
+    ],
+    "GET /orgs/{org}/agents/secrets/{secret_name}/repositories": [
+      "Organization permissions for \"Agent secrets\" · read"
+    ],
+    "PUT /orgs/{org}/agents/secrets/{secret_name}/repositories": [
+      "Organization permissions for \"Agent secrets\" · write"
+    ],
+    "PUT /orgs/{org}/agents/secrets/{secret_name}/repositories/{repository_id}": [
+      "Organization permissions for \"Agent secrets\" · write (check additional requirements)"
+    ],
+    "DELETE /orgs/{org}/agents/secrets/{secret_name}/repositories/{repository_id}": [
+      "Organization permissions for \"Agent secrets\" · write (check additional requirements)"
+    ],
+    "GET /orgs/{org}/agents/variables": [
+      "Organization permissions for \"Agent variables\" · read"
+    ],
+    "POST /orgs/{org}/agents/variables": [
+      "Organization permissions for \"Agent variables\" · write"
+    ],
+    "GET /orgs/{org}/agents/variables/{name}": [
+      "Organization permissions for \"Agent variables\" · read"
+    ],
+    "PATCH /orgs/{org}/agents/variables/{name}": [
+      "Organization permissions for \"Agent variables\" · write"
+    ],
+    "DELETE /orgs/{org}/agents/variables/{name}": [
+      "Organization permissions for \"Agent variables\" · write"
+    ],
+    "GET /orgs/{org}/agents/variables/{name}/repositories": [
+      "Organization permissions for \"Agent variables\" · read"
+    ],
+    "PUT /orgs/{org}/agents/variables/{name}/repositories": [
+      "Organization permissions for \"Agent variables\" · write"
+    ],
+    "PUT /orgs/{org}/agents/variables/{name}/repositories/{repository_id}": [
+      "Organization permissions for \"Agent variables\" · write (check additional requirements)"
+    ],
+    "DELETE /orgs/{org}/agents/variables/{name}/repositories/{repository_id}": [
+      "Organization permissions for \"Agent variables\" · write (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/agents/organization-secrets": [
+      "Repository permissions for \"Agent secrets\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/agents/organization-variables": [
+      "Repository permissions for \"Agent variables\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/agents/secrets": [
+      "Repository permissions for \"Agent secrets\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/agents/secrets/public-key": [
+      "Repository permissions for \"Agent secrets\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/agents/secrets/{secret_name}": [
+      "Repository permissions for \"Agent secrets\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/agents/secrets/{secret_name}": [
+      "Repository permissions for \"Agent secrets\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/agents/secrets/{secret_name}": [
+      "Repository permissions for \"Agent secrets\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/agents/variables": [
+      "Repository permissions for \"Agent variables\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/agents/variables": [
+      "Repository permissions for \"Agent variables\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/agents/variables/{name}": [
+      "Repository permissions for \"Agent variables\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/agents/variables/{name}": [
+      "Repository permissions for \"Agent variables\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/agents/variables/{name}": [
+      "Repository permissions for \"Agent variables\" · write"
+    ],
+    "GET /apps/{app_slug}": [],
+    "PUT /user/installations/{installation_id}/repositories/{repository_id}": [
+      "Repository permissions for \"GitHub App installation repository access\" · write"
+    ],
+    "DELETE /user/installations/{installation_id}/repositories/{repository_id}": [
+      "Repository permissions for \"GitHub App installation repository access\" · write"
+    ],
+    "GET /user/marketplace_purchases": [],
+    "GET /user/marketplace_purchases/stubbed": [],
+    "GET /organizations/{org}/settings/billing/ai_credit/usage": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "GET /organizations/{org}/settings/billing/budgets": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "POST /organizations/{org}/settings/billing/budgets": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /organizations/{org}/settings/billing/budgets/{budget_id}": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PATCH /organizations/{org}/settings/billing/budgets/{budget_id}": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "DELETE /organizations/{org}/settings/billing/budgets/{budget_id}": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /organizations/{org}/settings/billing/premium_request/usage": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "GET /organizations/{org}/settings/billing/usage": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "GET /organizations/{org}/settings/billing/usage/summary": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "GET /users/{username}/settings/billing/ai_credit/usage": [
+      "User permissions for \"Plan\" · read"
+    ],
+    "GET /users/{username}/settings/billing/premium_request/usage": [
+      "User permissions for \"Plan\" · read"
+    ],
+    "GET /users/{username}/settings/billing/usage": [
+      "User permissions for \"Plan\" · read"
+    ],
+    "GET /users/{username}/settings/billing/usage/summary": [
+      "User permissions for \"Plan\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/branches": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/branches/{branch}": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/branches/{branch}/protection": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/branches/{branch}/protection": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/branches/{branch}/protection": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/branches/{branch}/protection/enforce_admins": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/branches/{branch}/protection/enforce_admins": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/branches/{branch}/protection/enforce_admins": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/branches/{branch}/protection/required_pull_request_reviews": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/branches/{branch}/protection/required_pull_request_reviews": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/branches/{branch}/protection/required_pull_request_reviews": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/branches/{branch}/protection/required_signatures": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/branches/{branch}/protection/required_signatures": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/branches/{branch}/protection/required_signatures": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "PUT /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/branches/{branch}/protection/restrictions": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "DELETE /repos/{owner}/{repo}/branches/{branch}/protection/restrictions": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/apps": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/apps": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "PUT /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/apps": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/apps": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/teams": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/teams": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "PUT /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/teams": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/teams": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "PUT /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/branches/{branch}/rename": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/merge-upstream": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/merges": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "GET /orgs/{org}/campaigns": [
+      "Organization permissions for \"Campaigns\" · read"
+    ],
+    "POST /orgs/{org}/campaigns": [
+      "Organization permissions for \"Campaigns\" · write"
+    ],
+    "GET /orgs/{org}/campaigns/{campaign_number}": [
+      "Organization permissions for \"Campaigns\" · read"
+    ],
+    "PATCH /orgs/{org}/campaigns/{campaign_number}": [
+      "Organization permissions for \"Campaigns\" · write"
+    ],
+    "DELETE /orgs/{org}/campaigns/{campaign_number}": [
+      "Organization permissions for \"Campaigns\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/code-quality/findings": [
+      "Repository permissions for \"Code quality\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/code-quality/findings/{finding_number}": [
+      "Repository permissions for \"Code quality\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/code-quality/setup": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "PATCH /repos/{owner}/{repo}/code-quality/setup": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/code-scanning/ai-scan": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PATCH /orgs/{org}/code-scanning/ai-scan": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/code-scanning/alerts": [
+      "Repository permissions for \"Code scanning alerts\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/code-scanning/agentic-autofixes": [
+      "Repository permissions for \"Code scanning alerts\" · write (check additional requirements)",
+      "Repository permissions for \"Contents\" · write (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/code-scanning/ai-scan": [
+      "Repository permissions for \"Code scanning alerts\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/code-scanning/ai-scan": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/code-scanning/alerts": [
+      "Repository permissions for \"Code scanning alerts\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}": [
+      "Repository permissions for \"Code scanning alerts\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}": [
+      "Repository permissions for \"Code scanning alerts\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix": [
+      "Repository permissions for \"Code scanning alerts\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix": [
+      "Repository permissions for \"Code scanning alerts\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix/commits": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/instances": [
+      "Repository permissions for \"Code scanning alerts\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/code-scanning/analyses": [
+      "Repository permissions for \"Code scanning alerts\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/code-scanning/analyses/{analysis_id}": [
+      "Repository permissions for \"Code scanning alerts\" · read"
+    ],
+    "DELETE /repos/{owner}/{repo}/code-scanning/analyses/{analysis_id}": [
+      "Repository permissions for \"Code scanning alerts\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/code-scanning/codeql/databases": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/code-scanning/codeql/databases/{language}": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "DELETE /repos/{owner}/{repo}/code-scanning/codeql/databases/{language}": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/code-scanning/codeql/variant-analyses": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/code-scanning/codeql/variant-analyses/{codeql_variant_analysis_id}": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/code-scanning/codeql/variant-analyses/{codeql_variant_analysis_id}/repos/{repo_owner}/{repo_name}": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/code-scanning/default-setup": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/code-scanning/default-setup": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/code-scanning/sarifs": [
+      "Repository permissions for \"Code scanning alerts\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/code-scanning/sarifs/{sarif_id}": [
+      "Repository permissions for \"Code scanning alerts\" · read"
+    ],
+    "GET /orgs/{org}/code-security/configurations": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "POST /orgs/{org}/code-security/configurations": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/code-security/configurations/defaults": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "DELETE /orgs/{org}/code-security/configurations/detach": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/code-security/configurations/{configuration_id}": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PATCH /orgs/{org}/code-security/configurations/{configuration_id}": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "DELETE /orgs/{org}/code-security/configurations/{configuration_id}": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "POST /orgs/{org}/code-security/configurations/{configuration_id}/attach": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "PUT /orgs/{org}/code-security/configurations/{configuration_id}/defaults": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/code-security/configurations/{configuration_id}/repositories": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/code-security-configuration": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "GET /codes_of_conduct": [],
+    "GET /codes_of_conduct/{key}": [],
+    "GET /orgs/{org}/codespaces": [
+      "Organization permissions for \"Organization codespaces\" · read (check additional requirements)",
+      "Repository permissions for \"Codespaces\" · read (check additional requirements)"
+    ],
+    "PUT /orgs/{org}/codespaces/access": [
+      "Organization permissions for \"Organization codespaces settings\" · write"
+    ],
+    "POST /orgs/{org}/codespaces/access/selected_users": [
+      "Organization permissions for \"Organization codespaces settings\" · write"
+    ],
+    "DELETE /orgs/{org}/codespaces/access/selected_users": [
+      "Organization permissions for \"Organization codespaces settings\" · write"
+    ],
+    "GET /orgs/{org}/codespaces/secrets": [
+      "Organization permissions for \"Organization codespaces secrets\" · read"
+    ],
+    "GET /orgs/{org}/codespaces/secrets/public-key": [
+      "Organization permissions for \"Organization codespaces secrets\" · read"
+    ],
+    "GET /orgs/{org}/codespaces/secrets/{secret_name}": [
+      "Organization permissions for \"Organization codespaces secrets\" · read"
+    ],
+    "PUT /orgs/{org}/codespaces/secrets/{secret_name}": [
+      "Organization permissions for \"Organization codespaces secrets\" · write"
+    ],
+    "DELETE /orgs/{org}/codespaces/secrets/{secret_name}": [
+      "Organization permissions for \"Organization codespaces secrets\" · write"
+    ],
+    "GET /orgs/{org}/codespaces/secrets/{secret_name}/repositories": [
+      "Organization permissions for \"Organization codespaces secrets\" · read"
+    ],
+    "PUT /orgs/{org}/codespaces/secrets/{secret_name}/repositories": [
+      "Organization permissions for \"Organization codespaces secrets\" · write"
+    ],
+    "PUT /orgs/{org}/codespaces/secrets/{secret_name}/repositories/{repository_id}": [
+      "Organization permissions for \"Organization codespaces secrets\" · write (check additional requirements)"
+    ],
+    "DELETE /orgs/{org}/codespaces/secrets/{secret_name}/repositories/{repository_id}": [
+      "Organization permissions for \"Organization codespaces secrets\" · write (check additional requirements)"
+    ],
+    "GET /orgs/{org}/members/{username}/codespaces": [
+      "Organization permissions for \"Organization codespaces\" · read (check additional requirements)",
+      "Repository permissions for \"Codespaces\" · read (check additional requirements)"
+    ],
+    "DELETE /orgs/{org}/members/{username}/codespaces/{codespace_name}": [
+      "Organization permissions for \"Organization codespaces\" · write (check additional requirements)",
+      "Repository permissions for \"Codespaces\" · write (check additional requirements)"
+    ],
+    "POST /orgs/{org}/members/{username}/codespaces/{codespace_name}/stop": [
+      "Organization permissions for \"Organization codespaces\" · write (check additional requirements)",
+      "Repository permissions for \"Codespaces lifecycle admin\" · write (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/codespaces": [
+      "Repository permissions for \"Codespaces\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/codespaces": [
+      "Repository permissions for \"Codespaces\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/codespaces/devcontainers": [
+      "Repository permissions for \"Codespaces metadata\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/codespaces/machines": [
+      "Repository permissions for \"Codespaces metadata\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/codespaces/new": [
+      "Repository permissions for \"Codespaces\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/codespaces/permissions_check": [
+      "Repository permissions for \"Codespaces\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/codespaces/secrets": [
+      "Repository permissions for \"Codespaces secrets\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/codespaces/secrets/public-key": [
+      "Repository permissions for \"Codespaces secrets\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/codespaces/secrets/{secret_name}": [
+      "Repository permissions for \"Codespaces secrets\" · write"
+    ],
+    "PUT /repos/{owner}/{repo}/codespaces/secrets/{secret_name}": [
+      "Repository permissions for \"Codespaces secrets\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/codespaces/secrets/{secret_name}": [
+      "Repository permissions for \"Codespaces secrets\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/pulls/{pull_number}/codespaces": [
+      "Repository permissions for \"Codespaces\" · write"
+    ],
+    "GET /user/codespaces": [
+      "Repository permissions for \"Codespaces\" · read"
+    ],
+    "POST /user/codespaces": [
+      "Repository permissions for \"Codespaces\" · write"
+    ],
+    "GET /user/codespaces/secrets": [
+      "User permissions for \"Codespaces user secrets\" · read"
+    ],
+    "GET /user/codespaces/secrets/public-key": [
+      "User permissions for \"Codespaces user secrets\" · read"
+    ],
+    "GET /user/codespaces/secrets/{secret_name}": [
+      "User permissions for \"Codespaces user secrets\" · read"
+    ],
+    "PUT /user/codespaces/secrets/{secret_name}": [
+      "User permissions for \"Codespaces user secrets\" · write"
+    ],
+    "DELETE /user/codespaces/secrets/{secret_name}": [
+      "User permissions for \"Codespaces user secrets\" · write"
+    ],
+    "GET /user/codespaces/secrets/{secret_name}/repositories": [
+      "User permissions for \"Codespaces user secrets\" · read"
+    ],
+    "PUT /user/codespaces/secrets/{secret_name}/repositories": [
+      "User permissions for \"Codespaces user secrets\" · write"
+    ],
+    "PUT /user/codespaces/secrets/{secret_name}/repositories/{repository_id}": [
+      "User permissions for \"Codespaces user secrets\" · write (check additional requirements)"
+    ],
+    "DELETE /user/codespaces/secrets/{secret_name}/repositories/{repository_id}": [
+      "User permissions for \"Codespaces user secrets\" · write (check additional requirements)"
+    ],
+    "GET /user/codespaces/{codespace_name}": [
+      "Repository permissions for \"Codespaces\" · read"
+    ],
+    "PATCH /user/codespaces/{codespace_name}": [
+      "Repository permissions for \"Codespaces\" · write"
+    ],
+    "DELETE /user/codespaces/{codespace_name}": [
+      "Repository permissions for \"Codespaces\" · write"
+    ],
+    "POST /user/codespaces/{codespace_name}/exports": [
+      "Repository permissions for \"Codespaces lifecycle admin\" · write"
+    ],
+    "GET /user/codespaces/{codespace_name}/exports/{export_id}": [
+      "Repository permissions for \"Codespaces lifecycle admin\" · read"
+    ],
+    "GET /user/codespaces/{codespace_name}/machines": [
+      "Repository permissions for \"Codespaces metadata\" · read"
+    ],
+    "POST /user/codespaces/{codespace_name}/publish": [
+      "Repository permissions for \"Codespaces\" · write"
+    ],
+    "POST /user/codespaces/{codespace_name}/start": [
+      "Repository permissions for \"Codespaces lifecycle admin\" · write"
+    ],
+    "POST /user/codespaces/{codespace_name}/stop": [
+      "Repository permissions for \"Codespaces lifecycle admin\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/collaborators": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/collaborators/{username}": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/collaborators/{username}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/collaborators/{username}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/collaborators/{username}/permission": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/invitations": [
+      "Repository permissions for \"Administration\" · read (check additional requirements)",
+      "User permissions for \"Private repository invitations\" · read (check additional requirements)"
+    ],
+    "PATCH /repos/{owner}/{repo}/invitations/{invitation_id}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/invitations/{invitation_id}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /user/repository_invitations": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "DELETE /user/repository_invitations/{invitation_id}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/comments": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/comments/{comment_id}": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/comments/{comment_id}": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/comments/{comment_id}": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/commits": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/commits/{commit_sha}/branches-where-head": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/commits/{commit_sha}/comments": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/commits/{commit_sha}/comments": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/commits/{commit_sha}/pulls": [
+      "Repository permissions for \"Pull requests\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/commits/{ref}": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/commits/{ref}/status": [
+      "Repository permissions for \"Commit statuses\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/commits/{ref}/statuses": [
+      "Repository permissions for \"Commit statuses\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/compare/{basehead}": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/statuses/{sha}": [
+      "Repository permissions for \"Commit statuses\" · write"
+    ],
+    "GET /orgs/{org}/copilot/billing": [
+      "Organization permissions for \"Administration\" · read (check additional requirements)",
+      "Organization permissions for \"GitHub Copilot Business\" · read (check additional requirements)"
+    ],
+    "GET /orgs/{org}/copilot/billing/seats": [
+      "Organization permissions for \"Administration\" · read (check additional requirements)",
+      "Organization permissions for \"GitHub Copilot Business\" · read (check additional requirements)"
+    ],
+    "POST /orgs/{org}/copilot/billing/selected_teams": [
+      "Organization permissions for \"Administration\" · write (check additional requirements)",
+      "Organization permissions for \"GitHub Copilot Business\" · write (check additional requirements)"
+    ],
+    "DELETE /orgs/{org}/copilot/billing/selected_teams": [
+      "Organization permissions for \"Administration\" · write (check additional requirements)",
+      "Organization permissions for \"GitHub Copilot Business\" · write (check additional requirements)"
+    ],
+    "POST /orgs/{org}/copilot/billing/selected_users": [
+      "Organization permissions for \"Administration\" · write (check additional requirements)",
+      "Organization permissions for \"GitHub Copilot Business\" · write (check additional requirements)"
+    ],
+    "DELETE /orgs/{org}/copilot/billing/selected_users": [
+      "Organization permissions for \"Administration\" · write (check additional requirements)",
+      "Organization permissions for \"GitHub Copilot Business\" · write (check additional requirements)"
+    ],
+    "GET /orgs/{org}/copilot/coding-agent/permissions": [
+      "Organization permissions for \"Copilot agent settings\" · read"
+    ],
+    "PUT /orgs/{org}/copilot/coding-agent/permissions": [
+      "Organization permissions for \"Copilot agent settings\" · write"
+    ],
+    "GET /orgs/{org}/copilot/coding-agent/permissions/repositories": [
+      "Organization permissions for \"Copilot agent settings\" · read"
+    ],
+    "PUT /orgs/{org}/copilot/coding-agent/permissions/repositories": [
+      "Organization permissions for \"Copilot agent settings\" · write"
+    ],
+    "PUT /orgs/{org}/copilot/coding-agent/permissions/repositories/{repository_id}": [
+      "Organization permissions for \"Copilot agent settings\" · write (check additional requirements)"
+    ],
+    "DELETE /orgs/{org}/copilot/coding-agent/permissions/repositories/{repository_id}": [
+      "Organization permissions for \"Copilot agent settings\" · write (check additional requirements)"
+    ],
+    "GET /orgs/{org}/copilot/content_exclusion": [
+      "Organization permissions for \"Copilot content exclusion\" · read"
+    ],
+    "PUT /orgs/{org}/copilot/content_exclusion": [
+      "Organization permissions for \"Copilot content exclusion\" · write"
+    ],
+    "GET /orgs/{org}/copilot/metrics/reports/organization-1-day": [
+      "Organization permissions for \"Organization Copilot metrics\" · read"
+    ],
+    "GET /orgs/{org}/copilot/metrics/reports/organization-28-day/latest": [
+      "Organization permissions for \"Organization Copilot metrics\" · read"
+    ],
+    "GET /orgs/{org}/copilot/metrics/reports/repos-1-day": [
+      "Organization permissions for \"Organization Copilot metrics\" · read"
+    ],
+    "GET /orgs/{org}/copilot/metrics/reports/user-teams-1-day": [
+      "Organization permissions for \"Organization Copilot metrics\" · read"
+    ],
+    "GET /orgs/{org}/copilot/metrics/reports/users-1-day": [
+      "Organization permissions for \"Organization Copilot metrics\" · read"
+    ],
+    "GET /orgs/{org}/copilot/metrics/reports/users-28-day/latest": [
+      "Organization permissions for \"Organization Copilot metrics\" · read"
+    ],
+    "GET /orgs/{org}/members/{username}/copilot": [
+      "Organization permissions for \"Administration\" · read (check additional requirements)",
+      "Organization permissions for \"GitHub Copilot Business\" · read (check additional requirements)"
+    ],
+    "GET /orgs/{org}/teams/{team_slug}/copilot/customizations": [
+      "Organization permissions for \"Copilot agent settings\" · read"
+    ],
+    "PUT /orgs/{org}/teams/{team_slug}/copilot/customizations": [
+      "Organization permissions for \"Copilot agent settings\" · write"
+    ],
+    "DELETE /orgs/{org}/teams/{team_slug}/copilot/customizations": [
+      "Organization permissions for \"Copilot agent settings\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/copilot/cloud-agent/configuration": [
+      "Repository permissions for \"Copilot agent settings\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/copilot/code-review/settings": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/copilot/code-review/settings": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/copilot-spaces": [
+      "Organization permissions for \"Copilot Spaces\" · read"
+    ],
+    "POST /orgs/{org}/copilot-spaces": [
+      "Organization permissions for \"Copilot Spaces\" · write"
+    ],
+    "GET /orgs/{org}/copilot-spaces/{space_number}": [
+      "Organization permissions for \"Copilot Spaces\" · read"
+    ],
+    "PUT /orgs/{org}/copilot-spaces/{space_number}": [
+      "Organization permissions for \"Copilot Spaces\" · write"
+    ],
+    "DELETE /orgs/{org}/copilot-spaces/{space_number}": [
+      "Organization permissions for \"Copilot Spaces\" · write"
+    ],
+    "GET /orgs/{org}/copilot-spaces/{space_number}/collaborators": [
+      "Organization permissions for \"GitHub Copilot Business\" · read"
+    ],
+    "POST /orgs/{org}/copilot-spaces/{space_number}/collaborators": [
+      "Organization permissions for \"GitHub Copilot Business\" · write"
+    ],
+    "PUT /orgs/{org}/copilot-spaces/{space_number}/collaborators/{actor_type}/{actor_identifier}": [
+      "Organization permissions for \"GitHub Copilot Business\" · write"
+    ],
+    "DELETE /orgs/{org}/copilot-spaces/{space_number}/collaborators/{actor_type}/{actor_identifier}": [
+      "Organization permissions for \"GitHub Copilot Business\" · write"
+    ],
+    "GET /orgs/{org}/copilot-spaces/{space_number}/resources": [
+      "Organization permissions for \"Copilot Spaces\" · read"
+    ],
+    "POST /orgs/{org}/copilot-spaces/{space_number}/resources": [
+      "Organization permissions for \"Copilot Spaces\" · write"
+    ],
+    "GET /orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}": [
+      "Organization permissions for \"Copilot Spaces\" · read"
+    ],
+    "PUT /orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}": [
+      "Organization permissions for \"Copilot Spaces\" · write"
+    ],
+    "DELETE /orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}": [
+      "Organization permissions for \"Copilot Spaces\" · write"
+    ],
+    "GET /orgs/{org}/dependabot/alerts": [
+      "Repository permissions for \"Dependabot alerts\" · read"
+    ],
+    "GET /orgs/{org}/dependabot/repository-access": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PATCH /orgs/{org}/dependabot/repository-access": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "PUT /orgs/{org}/dependabot/repository-access/default-level": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/dependabot/secrets": [
+      "Organization permissions for \"Organization dependabot secrets\" · read"
+    ],
+    "GET /orgs/{org}/dependabot/secrets/public-key": [
+      "Organization permissions for \"Organization dependabot secrets\" · read"
+    ],
+    "GET /orgs/{org}/dependabot/secrets/{secret_name}": [
+      "Organization permissions for \"Organization dependabot secrets\" · read"
+    ],
+    "PUT /orgs/{org}/dependabot/secrets/{secret_name}": [
+      "Organization permissions for \"Organization dependabot secrets\" · write"
+    ],
+    "DELETE /orgs/{org}/dependabot/secrets/{secret_name}": [
+      "Organization permissions for \"Organization dependabot secrets\" · write"
+    ],
+    "GET /orgs/{org}/dependabot/secrets/{secret_name}/repositories": [
+      "Organization permissions for \"Organization dependabot secrets\" · read"
+    ],
+    "PUT /orgs/{org}/dependabot/secrets/{secret_name}/repositories": [
+      "Organization permissions for \"Organization dependabot secrets\" · write"
+    ],
+    "PUT /orgs/{org}/dependabot/secrets/{secret_name}/repositories/{repository_id}": [
+      "Organization permissions for \"Organization dependabot secrets\" · write (check additional requirements)"
+    ],
+    "DELETE /orgs/{org}/dependabot/secrets/{secret_name}/repositories/{repository_id}": [
+      "Organization permissions for \"Organization dependabot secrets\" · write (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/dependabot/alerts": [
+      "Repository permissions for \"Dependabot alerts\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/dependabot/alerts/{alert_number}": [
+      "Repository permissions for \"Dependabot alerts\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/dependabot/alerts/{alert_number}": [
+      "Repository permissions for \"Dependabot alerts\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/dependabot/runner-settings": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/dependabot/runner-settings": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/dependabot/secrets": [
+      "Repository permissions for \"Dependabot secrets\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/dependabot/secrets/public-key": [
+      "Repository permissions for \"Dependabot secrets\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/dependabot/secrets/{secret_name}": [
+      "Repository permissions for \"Dependabot secrets\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/dependabot/secrets/{secret_name}": [
+      "Repository permissions for \"Dependabot secrets\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/dependabot/secrets/{secret_name}": [
+      "Repository permissions for \"Dependabot secrets\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/dependabot/updates": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/dependabot/updates/multi-ecosystem-groups/{group_name}": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/dependabot/updates/{update_job_id}": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/dependency-graph/compare/{basehead}": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/dependency-graph/sbom": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/dependency-graph/sbom/fetch-report/{sbom_uuid}": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/dependency-graph/sbom/generate-report": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/dependency-graph/snapshots": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/keys": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/keys": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/keys/{key_id}": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "DELETE /repos/{owner}/{repo}/keys/{key_id}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/deployments": [
+      "Repository permissions for \"Deployments\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/deployments": [
+      "Repository permissions for \"Deployments\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/deployments/{deployment_id}": [
+      "Repository permissions for \"Deployments\" · read"
+    ],
+    "DELETE /repos/{owner}/{repo}/deployments/{deployment_id}": [
+      "Repository permissions for \"Deployments\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/deployments/{deployment_id}/statuses": [
+      "Repository permissions for \"Deployments\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/deployments/{deployment_id}/statuses": [
+      "Repository permissions for \"Deployments\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/deployments/{deployment_id}/statuses/{status_id}": [
+      "Repository permissions for \"Deployments\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/environments": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/environments/{environment_name}": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/environments/{environment_name}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/environments/{environment_name}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies/{branch_policy_id}": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies/{branch_policy_id}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies/{branch_policy_id}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules/apps": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules/{protection_rule_id}": [
+      "Repository permissions for \"Actions\" · read"
+    ],
+    "DELETE /repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules/{protection_rule_id}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /emojis": [],
+    "GET /gists": [],
+    "POST /gists": [
+      "User permissions for \"Gists\" · write"
+    ],
+    "GET /gists/public": [],
+    "GET /gists/starred": [],
+    "GET /gists/{gist_id}": [],
+    "PATCH /gists/{gist_id}": [
+      "User permissions for \"Gists\" · write"
+    ],
+    "DELETE /gists/{gist_id}": [
+      "User permissions for \"Gists\" · write"
+    ],
+    "GET /gists/{gist_id}/comments": [],
+    "POST /gists/{gist_id}/comments": [
+      "User permissions for \"Gists\" · write"
+    ],
+    "GET /gists/{gist_id}/comments/{comment_id}": [],
+    "PATCH /gists/{gist_id}/comments/{comment_id}": [
+      "User permissions for \"Gists\" · write"
+    ],
+    "DELETE /gists/{gist_id}/comments/{comment_id}": [
+      "User permissions for \"Gists\" · write"
+    ],
+    "GET /gists/{gist_id}/commits": [],
+    "GET /gists/{gist_id}/forks": [],
+    "POST /gists/{gist_id}/forks": [
+      "User permissions for \"Gists\" · write"
+    ],
+    "GET /gists/{gist_id}/star": [],
+    "PUT /gists/{gist_id}/star": [
+      "User permissions for \"Gists\" · write"
+    ],
+    "DELETE /gists/{gist_id}/star": [
+      "User permissions for \"Gists\" · write"
+    ],
+    "GET /gists/{gist_id}/{sha}": [],
+    "GET /users/{username}/gists": [],
+    "POST /repos/{owner}/{repo}/git/blobs": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/git/blobs/{file_sha}": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/git/commits": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/git/commits/{commit_sha}": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/git/matching-refs/{ref}": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/git/ref/{ref}": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/git/refs": [
+      "Repository permissions for \"Contents\" · write (check additional requirements)",
+      "Repository permissions for \"Contents\" · write (check additional requirements)",
+      "Repository permissions for \"Workflows\" · write (check additional requirements)"
+    ],
+    "PATCH /repos/{owner}/{repo}/git/refs/{ref}": [
+      "Repository permissions for \"Contents\" · write (check additional requirements)",
+      "Repository permissions for \"Contents\" · write (check additional requirements)",
+      "Repository permissions for \"Workflows\" · write (check additional requirements)"
+    ],
+    "DELETE /repos/{owner}/{repo}/git/refs/{ref}": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/git/tags": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/git/tags/{tag_sha}": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/git/trees": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/git/trees/{tree_sha}": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /gitignore/templates": [],
+    "GET /gitignore/templates/{name}": [],
+    "GET /orgs/{org}/interaction-limits": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PUT /orgs/{org}/interaction-limits": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "DELETE /orgs/{org}/interaction-limits": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/interaction-limits/pulls/creation-cap": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "PATCH /orgs/{org}/interaction-limits/pulls/creation-cap": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/interaction-limits": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/interaction-limits": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/interaction-limits": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/interaction-limits/pulls/bypass-list": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "PUT /repos/{owner}/{repo}/interaction-limits/pulls/bypass-list": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/interaction-limits/pulls/bypass-list": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/interaction-limits/pulls/creation-cap": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "PATCH /repos/{owner}/{repo}/interaction-limits/pulls/creation-cap": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /user/interaction-limits": [
+      "User permissions for \"Interaction limits\" · read"
+    ],
+    "PUT /user/interaction-limits": [
+      "User permissions for \"Interaction limits\" · write"
+    ],
+    "DELETE /user/interaction-limits": [
+      "User permissions for \"Interaction limits\" · write"
+    ],
+    "GET /issues": [],
+    "GET /orgs/{org}/issues": [],
+    "GET /repos/{owner}/{repo}/assignees": [
+      "Repository permissions for \"Issues\" · read (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · read (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/assignees/{assignee}": [
+      "Repository permissions for \"Issues\" · read (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · read (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/issues": [
+      "Repository permissions for \"Issues\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/issues": [
+      "Repository permissions for \"Issues\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/issues/comments": [
+      "Repository permissions for \"Issues\" · read (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · read (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/issues/comments/{comment_id}": [
+      "Repository permissions for \"Issues\" · read (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · read (check additional requirements)"
+    ],
+    "PATCH /repos/{owner}/{repo}/issues/comments/{comment_id}": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "DELETE /repos/{owner}/{repo}/issues/comments/{comment_id}": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "PUT /repos/{owner}/{repo}/issues/comments/{comment_id}/pin": [
+      "Repository permissions for \"Issues\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/issues/comments/{comment_id}/pin": [
+      "Repository permissions for \"Issues\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/issues/events": [
+      "Repository permissions for \"Issues\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/issues/events/{event_id}": [
+      "Repository permissions for \"Issues\" · read (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · read (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/issues/{issue_number}": [
+      "Repository permissions for \"Issues\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/issues/{issue_number}": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/issues/{issue_number}/artifacts": [
+      "Repository permissions for \"Issues\" · read (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · read (check additional requirements)"
+    ],
+    "POST /repos/{owner}/{repo}/issues/{issue_number}/artifacts": [
+      "Repository permissions for \"Issues\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number}": [
+      "Repository permissions for \"Issues\" · read (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · read (check additional requirements)"
+    ],
+    "PATCH /repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number}": [
+      "Repository permissions for \"Issues\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number}": [
+      "Repository permissions for \"Issues\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/issues/{issue_number}/assignees": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "DELETE /repos/{owner}/{repo}/issues/{issue_number}/assignees": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/issues/{issue_number}/assignees/{assignee}": [
+      "Repository permissions for \"Issues\" · read (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · read (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/issues/{issue_number}/comments": [
+      "Repository permissions for \"Issues\" · read (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · read (check additional requirements)"
+    ],
+    "POST /repos/{owner}/{repo}/issues/{issue_number}/comments": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by": [
+      "Repository permissions for \"Issues\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by": [
+      "Repository permissions for \"Issues\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by/{issue_id}": [
+      "Repository permissions for \"Issues\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocking": [
+      "Repository permissions for \"Issues\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/issues/{issue_number}/events": [
+      "Repository permissions for \"Issues\" · read (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · read (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/issues/{issue_number}/issue-field-values": [
+      "Repository permissions for \"Issues\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/issues/{issue_number}/issue-field-values": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "PUT /repos/{owner}/{repo}/issues/{issue_number}/issue-field-values": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "DELETE /repos/{owner}/{repo}/issues/{issue_number}/issue-field-values/{issue_field_id}": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/issues/{issue_number}/labels": [
+      "Repository permissions for \"Issues\" · read (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · read (check additional requirements)"
+    ],
+    "POST /repos/{owner}/{repo}/issues/{issue_number}/labels": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "PUT /repos/{owner}/{repo}/issues/{issue_number}/labels": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "DELETE /repos/{owner}/{repo}/issues/{issue_number}/labels": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "DELETE /repos/{owner}/{repo}/issues/{issue_number}/labels/{name}": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "PUT /repos/{owner}/{repo}/issues/{issue_number}/lock": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "DELETE /repos/{owner}/{repo}/issues/{issue_number}/lock": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/issues/{issue_number}/parent": [
+      "Repository permissions for \"Issues\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/issues/{issue_number}/relates_to": [
+      "Repository permissions for \"Issues\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/issues/{issue_number}/relates_to": [
+      "Repository permissions for \"Issues\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/issues/{issue_number}/relates_to/{issue_id}": [
+      "Repository permissions for \"Issues\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/issues/{issue_number}/sub_issue": [
+      "Repository permissions for \"Issues\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/issues/{issue_number}/sub_issues": [
+      "Repository permissions for \"Issues\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/issues/{issue_number}/sub_issues": [
+      "Repository permissions for \"Issues\" · write"
+    ],
+    "PATCH /repos/{owner}/{repo}/issues/{issue_number}/sub_issues/priority": [
+      "Repository permissions for \"Issues\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/issues/{issue_number}/suggestions": [
+      "Repository permissions for \"Issues\" · read (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · read (check additional requirements)"
+    ],
+    "POST /repos/{owner}/{repo}/issues/{issue_number}/suggestions/{suggestion_id}/approve": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "POST /repos/{owner}/{repo}/issues/{issue_number}/suggestions/{suggestion_id}/dismiss": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/issues/{issue_number}/timeline": [
+      "Repository permissions for \"Issues\" · read (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · read (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/labels": [
+      "Repository permissions for \"Issues\" · read (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · read (check additional requirements)"
+    ],
+    "POST /repos/{owner}/{repo}/labels": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/labels/{name}": [
+      "Repository permissions for \"Issues\" · read (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · read (check additional requirements)"
+    ],
+    "PATCH /repos/{owner}/{repo}/labels/{name}": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "DELETE /repos/{owner}/{repo}/labels/{name}": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/milestones": [
+      "Repository permissions for \"Issues\" · read (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · read (check additional requirements)"
+    ],
+    "POST /repos/{owner}/{repo}/milestones": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/milestones/{milestone_number}": [
+      "Repository permissions for \"Issues\" · read (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · read (check additional requirements)"
+    ],
+    "PATCH /repos/{owner}/{repo}/milestones/{milestone_number}": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "DELETE /repos/{owner}/{repo}/milestones/{milestone_number}": [
+      "Repository permissions for \"Issues\" · write (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · write (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/milestones/{milestone_number}/labels": [
+      "Repository permissions for \"Issues\" · read (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · read (check additional requirements)"
+    ],
+    "GET /user/issues": [],
+    "GET /licenses": [],
+    "GET /licenses/{license}": [],
+    "GET /repos/{owner}/{repo}/license": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "POST /markdown": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "POST /markdown/raw": [],
+    "GET /": [],
+    "GET /meta": [],
+    "GET /octocat": [],
+    "GET /versions": [],
+    "GET /zen": [],
+    "GET /repos/{owner}/{repo}/community/profile": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/stats/code_frequency": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/stats/commit_activity": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/stats/contributors": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/stats/participation": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/stats/punch_card": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/traffic/clones": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/traffic/popular/paths": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/traffic/popular/referrers": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/traffic/views": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/import": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/import": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "PATCH /repos/{owner}/{repo}/import": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/import": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/import/authors": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/import/authors/{author_id}": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/import/large_files": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/import/lfs": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "GET /organizations": [],
+    "GET /orgs/{org}": [],
+    "PATCH /orgs/{org}": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "DELETE /orgs/{org}": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "POST /orgs/{org}/artifacts/metadata/deployment-record": [
+      "Repository permissions for \"Artifact metadata\" · write"
+    ],
+    "POST /orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}": [
+      "Repository permissions for \"Artifact metadata\" · write"
+    ],
+    "POST /orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}/jobs": [
+      "Repository permissions for \"Artifact metadata\" · write"
+    ],
+    "GET /orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}/jobs/{job_id}": [
+      "Repository permissions for \"Artifact metadata\" · read"
+    ],
+    "POST /orgs/{org}/artifacts/metadata/storage-record": [
+      "Repository permissions for \"Artifact metadata\" · write"
+    ],
+    "GET /orgs/{org}/artifacts/{subject_digest}/metadata/deployment-records": [
+      "Repository permissions for \"Artifact metadata\" · read"
+    ],
+    "GET /orgs/{org}/artifacts/{subject_digest}/metadata/storage-records": [
+      "Repository permissions for \"Artifact metadata\" · read"
+    ],
+    "POST /orgs/{org}/attestations/bulk-list": [],
+    "POST /orgs/{org}/attestations/delete-request": [
+      "Repository permissions for \"Attestations\" · write"
+    ],
+    "DELETE /orgs/{org}/attestations/digest/{subject_digest}": [
+      "Repository permissions for \"Attestations\" · write"
+    ],
+    "GET /orgs/{org}/attestations/repositories": [
+      "Repository permissions for \"Attestations\" · read"
+    ],
+    "DELETE /orgs/{org}/attestations/{attestation_id}": [
+      "Repository permissions for \"Attestations\" · write"
+    ],
+    "GET /orgs/{org}/attestations/{subject_digest}": [],
+    "GET /orgs/{org}/blocks": [
+      "Organization permissions for \"Blocking users\" · read"
+    ],
+    "GET /orgs/{org}/blocks/{username}": [
+      "Organization permissions for \"Blocking users\" · read"
+    ],
+    "PUT /orgs/{org}/blocks/{username}": [
+      "Organization permissions for \"Blocking users\" · write"
+    ],
+    "DELETE /orgs/{org}/blocks/{username}": [
+      "Organization permissions for \"Blocking users\" · write"
+    ],
+    "GET /orgs/{org}/failed_invitations": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "GET /orgs/{org}/hooks": [
+      "Organization permissions for \"Webhooks\" · read"
+    ],
+    "POST /orgs/{org}/hooks": [
+      "Organization permissions for \"Webhooks\" · write"
+    ],
+    "GET /orgs/{org}/hooks/{hook_id}": [
+      "Organization permissions for \"Webhooks\" · read"
+    ],
+    "PATCH /orgs/{org}/hooks/{hook_id}": [
+      "Organization permissions for \"Webhooks\" · write"
+    ],
+    "DELETE /orgs/{org}/hooks/{hook_id}": [
+      "Organization permissions for \"Webhooks\" · write"
+    ],
+    "GET /orgs/{org}/hooks/{hook_id}/config": [
+      "Organization permissions for \"Webhooks\" · read"
+    ],
+    "PATCH /orgs/{org}/hooks/{hook_id}/config": [
+      "Organization permissions for \"Webhooks\" · write"
+    ],
+    "GET /orgs/{org}/hooks/{hook_id}/deliveries": [
+      "Organization permissions for \"Webhooks\" · read"
+    ],
+    "GET /orgs/{org}/hooks/{hook_id}/deliveries/{delivery_id}": [
+      "Organization permissions for \"Webhooks\" · read"
+    ],
+    "POST /orgs/{org}/hooks/{hook_id}/deliveries/{delivery_id}/attempts": [
+      "Organization permissions for \"Webhooks\" · write"
+    ],
+    "POST /orgs/{org}/hooks/{hook_id}/pings": [
+      "Organization permissions for \"Webhooks\" · write"
+    ],
+    "GET /orgs/{org}/insights/api/route-stats/{actor_type}/{actor_id}": [
+      "Organization permissions for \"API Insights\" · read"
+    ],
+    "GET /orgs/{org}/insights/api/subject-stats": [
+      "Organization permissions for \"API Insights\" · read"
+    ],
+    "GET /orgs/{org}/insights/api/summary-stats": [
+      "Organization permissions for \"API Insights\" · read"
+    ],
+    "GET /orgs/{org}/insights/api/summary-stats/users/{user_id}": [
+      "Organization permissions for \"API Insights\" · read"
+    ],
+    "GET /orgs/{org}/insights/api/summary-stats/{actor_type}/{actor_id}": [
+      "Organization permissions for \"API Insights\" · read"
+    ],
+    "GET /orgs/{org}/insights/api/time-stats": [
+      "Organization permissions for \"API Insights\" · read"
+    ],
+    "GET /orgs/{org}/insights/api/time-stats/users/{user_id}": [
+      "Organization permissions for \"API Insights\" · read"
+    ],
+    "GET /orgs/{org}/insights/api/time-stats/{actor_type}/{actor_id}": [
+      "Organization permissions for \"API Insights\" · read"
+    ],
+    "GET /orgs/{org}/insights/api/user-stats/{user_id}": [
+      "Organization permissions for \"API Insights\" · read"
+    ],
+    "GET /orgs/{org}/installations": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "GET /orgs/{org}/invitations": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "POST /orgs/{org}/invitations": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "DELETE /orgs/{org}/invitations/{invitation_id}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "GET /orgs/{org}/invitations/{invitation_id}/teams": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "GET /orgs/{org}/issue-fields": [
+      "Organization permissions for \"Issue Fields\" · read"
+    ],
+    "POST /orgs/{org}/issue-fields": [
+      "Organization permissions for \"Issue Fields\" · write"
+    ],
+    "PATCH /orgs/{org}/issue-fields/{issue_field_id}": [
+      "Organization permissions for \"Issue Fields\" · write"
+    ],
+    "DELETE /orgs/{org}/issue-fields/{issue_field_id}": [
+      "Organization permissions for \"Issue Fields\" · write"
+    ],
+    "GET /orgs/{org}/issue-types": [
+      "Organization permissions for \"Issue Types\" · read"
+    ],
+    "POST /orgs/{org}/issue-types": [
+      "Organization permissions for \"Issue Types\" · write"
+    ],
+    "PUT /orgs/{org}/issue-types/{issue_type_id}": [
+      "Organization permissions for \"Issue Types\" · write"
+    ],
+    "DELETE /orgs/{org}/issue-types/{issue_type_id}": [
+      "Organization permissions for \"Issue Types\" · write"
+    ],
+    "GET /orgs/{org}/members": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "GET /orgs/{org}/members/{username}": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "DELETE /orgs/{org}/members/{username}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "GET /orgs/{org}/memberships/{username}": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "PUT /orgs/{org}/memberships/{username}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "DELETE /orgs/{org}/memberships/{username}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "GET /orgs/{org}/organization-roles": [
+      "Organization permissions for \"Custom organization roles\" · read"
+    ],
+    "DELETE /orgs/{org}/organization-roles/teams/{team_slug}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "PUT /orgs/{org}/organization-roles/teams/{team_slug}/{role_id}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "DELETE /orgs/{org}/organization-roles/teams/{team_slug}/{role_id}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "DELETE /orgs/{org}/organization-roles/users/{username}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "PUT /orgs/{org}/organization-roles/users/{username}/{role_id}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "DELETE /orgs/{org}/organization-roles/users/{username}/{role_id}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "GET /orgs/{org}/organization-roles/{role_id}": [
+      "Organization permissions for \"Custom organization roles\" · read"
+    ],
+    "GET /orgs/{org}/organization-roles/{role_id}/teams": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "GET /orgs/{org}/organization-roles/{role_id}/users": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "GET /orgs/{org}/outside_collaborators": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "PUT /orgs/{org}/outside_collaborators/{username}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "DELETE /orgs/{org}/outside_collaborators/{username}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "GET /orgs/{org}/properties/installations": [
+      "Organization permissions for \"External custom properties for repositories\" · admin"
+    ],
+    "POST /orgs/{org}/properties/installations": [
+      "Organization permissions for \"External custom properties for repositories\" · admin"
+    ],
+    "GET /orgs/{org}/properties/schema": [
+      "Organization permissions for \"Custom properties\" · read"
+    ],
+    "PATCH /orgs/{org}/properties/schema": [
+      "Organization permissions for \"Custom properties\" · admin"
+    ],
+    "GET /orgs/{org}/properties/schema/{custom_property_name}": [
+      "Organization permissions for \"Custom properties\" · read"
+    ],
+    "PUT /orgs/{org}/properties/schema/{custom_property_name}": [
+      "Organization permissions for \"Custom properties\" · admin"
+    ],
+    "DELETE /orgs/{org}/properties/schema/{custom_property_name}": [
+      "Organization permissions for \"Custom properties\" · admin"
+    ],
+    "GET /orgs/{org}/properties/values": [
+      "Organization permissions for \"Custom properties\" · read"
+    ],
+    "PATCH /orgs/{org}/properties/values": [
+      "Organization permissions for \"Custom properties\" · write"
+    ],
+    "GET /orgs/{org}/public_members": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "GET /orgs/{org}/public_members/{username}": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "PUT /orgs/{org}/public_members/{username}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "DELETE /orgs/{org}/public_members/{username}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "GET /orgs/{org}/rulesets": [
+      "Organization permissions for \"Administration\" · write (check additional requirements)"
+    ],
+    "POST /orgs/{org}/rulesets": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/rulesets/rule-suites": [
+      "Organization permissions for \"Administration\" · write (check additional requirements)"
+    ],
+    "GET /orgs/{org}/rulesets/rule-suites/{rule_suite_id}": [
+      "Organization permissions for \"Administration\" · write (check additional requirements)"
+    ],
+    "GET /orgs/{org}/rulesets/{ruleset_id}": [
+      "Organization permissions for \"Administration\" · write (check additional requirements)"
+    ],
+    "PUT /orgs/{org}/rulesets/{ruleset_id}": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "DELETE /orgs/{org}/rulesets/{ruleset_id}": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/rulesets/{ruleset_id}/history": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/rulesets/{ruleset_id}/history/{version_id}": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/security-managers": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PUT /orgs/{org}/security-managers/teams/{team_slug}": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "DELETE /orgs/{org}/security-managers/teams/{team_slug}": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/settings/immutable-releases": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PUT /orgs/{org}/settings/immutable-releases": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/settings/immutable-releases/repositories": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PUT /orgs/{org}/settings/immutable-releases/repositories": [
+      "Organization permissions for \"Administration\" · write (check additional requirements)"
+    ],
+    "PUT /orgs/{org}/settings/immutable-releases/repositories/{repository_id}": [
+      "Organization permissions for \"Administration\" · write (check additional requirements)"
+    ],
+    "DELETE /orgs/{org}/settings/immutable-releases/repositories/{repository_id}": [
+      "Organization permissions for \"Administration\" · write (check additional requirements)"
+    ],
+    "GET /orgs/{org}/settings/network-configurations": [
+      "Organization permissions for \"Network configurations\" · read"
+    ],
+    "POST /orgs/{org}/settings/network-configurations": [
+      "Organization permissions for \"Network configurations\" · write"
+    ],
+    "GET /orgs/{org}/settings/network-configurations/{network_configuration_id}": [
+      "Organization permissions for \"Network configurations\" · read"
+    ],
+    "PATCH /orgs/{org}/settings/network-configurations/{network_configuration_id}": [
+      "Organization permissions for \"Network configurations\" · write"
+    ],
+    "DELETE /orgs/{org}/settings/network-configurations/{network_configuration_id}": [
+      "Organization permissions for \"Network configurations\" · write"
+    ],
+    "GET /orgs/{org}/settings/network-settings/{network_settings_id}": [
+      "Organization permissions for \"Network configurations\" · read"
+    ],
+    "POST /orgs/{org}/{security_product}/{enablement}": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /user/memberships/orgs": [],
+    "GET /user/memberships/orgs/{org}": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "PATCH /user/memberships/orgs/{org}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "GET /user/orgs": [],
+    "GET /users/{username}/orgs": [],
+    "GET /orgs/{org}/docker/conflicts": [],
+    "GET /user/docker/conflicts": [],
+    "GET /users/{username}/docker/conflicts": [],
+    "GET /repos/{owner}/{repo}/pages": [
+      "Repository permissions for \"Pages\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/pages": [
+      "Repository permissions for \"Administration\" · write (check additional requirements)",
+      "Repository permissions for \"Pages\" · write (check additional requirements)"
+    ],
+    "PUT /repos/{owner}/{repo}/pages": [
+      "Repository permissions for \"Administration\" · write (check additional requirements)",
+      "Repository permissions for \"Pages\" · write (check additional requirements)"
+    ],
+    "DELETE /repos/{owner}/{repo}/pages": [
+      "Repository permissions for \"Administration\" · write (check additional requirements)",
+      "Repository permissions for \"Pages\" · write (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/pages/builds": [
+      "Repository permissions for \"Pages\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/pages/builds": [
+      "Repository permissions for \"Pages\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/pages/builds/latest": [
+      "Repository permissions for \"Pages\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/pages/builds/{build_id}": [
+      "Repository permissions for \"Pages\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/pages/deployments": [
+      "Repository permissions for \"Pages\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}": [
+      "Repository permissions for \"Pages\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}/cancel": [
+      "Repository permissions for \"Pages\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/pages/health": [
+      "Repository permissions for \"Administration\" · write (check additional requirements)",
+      "Repository permissions for \"Pages\" · write (check additional requirements)"
+    ],
+    "GET /orgs/{org}/private-registries": [
+      "Organization permissions for \"Organization private registries\" · read"
+    ],
+    "POST /orgs/{org}/private-registries": [
+      "Organization permissions for \"Organization private registries\" · write"
+    ],
+    "GET /orgs/{org}/private-registries/public-key": [
+      "Organization permissions for \"Organization private registries\" · read"
+    ],
+    "GET /orgs/{org}/private-registries/{secret_name}": [
+      "Organization permissions for \"Organization private registries\" · read"
+    ],
+    "PATCH /orgs/{org}/private-registries/{secret_name}": [
+      "Organization permissions for \"Organization private registries\" · write"
+    ],
+    "DELETE /orgs/{org}/private-registries/{secret_name}": [
+      "Organization permissions for \"Organization private registries\" · write"
+    ],
+    "GET /orgs/{org}/projectsV2": [
+      "Organization permissions for \"Projects\" · read"
+    ],
+    "GET /orgs/{org}/projectsV2/{project_number}": [
+      "Organization permissions for \"Projects\" · read"
+    ],
+    "POST /orgs/{org}/projectsV2/{project_number}/drafts": [
+      "Organization permissions for \"Projects\" · write"
+    ],
+    "GET /orgs/{org}/projectsV2/{project_number}/fields": [
+      "Organization permissions for \"Projects\" · read"
+    ],
+    "POST /orgs/{org}/projectsV2/{project_number}/fields": [
+      "Organization permissions for \"Projects\" · write"
+    ],
+    "GET /orgs/{org}/projectsV2/{project_number}/fields/{field_id}": [
+      "Organization permissions for \"Projects\" · read"
+    ],
+    "GET /orgs/{org}/projectsV2/{project_number}/items": [
+      "Organization permissions for \"Projects\" · read"
+    ],
+    "POST /orgs/{org}/projectsV2/{project_number}/items": [
+      "Organization permissions for \"Projects\" · write"
+    ],
+    "GET /orgs/{org}/projectsV2/{project_number}/items/{item_id}": [
+      "Organization permissions for \"Projects\" · read"
+    ],
+    "PATCH /orgs/{org}/projectsV2/{project_number}/items/{item_id}": [
+      "Organization permissions for \"Projects\" · write"
+    ],
+    "DELETE /orgs/{org}/projectsV2/{project_number}/items/{item_id}": [
+      "Organization permissions for \"Projects\" · write"
+    ],
+    "POST /orgs/{org}/projectsV2/{project_number}/views": [
+      "Organization permissions for \"Projects\" · write"
+    ],
+    "GET /orgs/{org}/projectsV2/{project_number}/views/{view_number}/items": [
+      "Organization permissions for \"Projects\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/pulls": [
+      "Repository permissions for \"Pull requests\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/pulls": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/pulls/comments": [
+      "Repository permissions for \"Pull requests\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/pulls/comments/{comment_id}": [
+      "Repository permissions for \"Pull requests\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/pulls/comments/{comment_id}": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/pulls/comments/{comment_id}": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/pulls/{pull_number}": [
+      "Repository permissions for \"Contents\" · read (check additional requirements)",
+      "Repository permissions for \"Pull requests\" · read (check additional requirements)"
+    ],
+    "PATCH /repos/{owner}/{repo}/pulls/{pull_number}": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/pulls/{pull_number}/artifacts": [
+      "Repository permissions for \"Pull requests\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}": [
+      "Repository permissions for \"Pull requests\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "PATCH /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/pulls/{pull_number}/comments": [
+      "Repository permissions for \"Pull requests\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/pulls/{pull_number}/comments": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/pulls/{pull_number}/comments/{comment_id}/replies": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/pulls/{pull_number}/commits": [
+      "Repository permissions for \"Pull requests\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/pulls/{pull_number}/copilot-code-review": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/pulls/{pull_number}/files": [
+      "Repository permissions for \"Pull requests\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/pulls/{pull_number}/merge": [
+      "Repository permissions for \"Pull requests\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/pulls/{pull_number}/merge": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "PUT /repos/{owner}/{repo}/pulls/{pull_number}/merge-async": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/pulls/{pull_number}/merge-async/{uuid}": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers": [
+      "Repository permissions for \"Pull requests\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers/rerequest": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews": [
+      "Repository permissions for \"Pull requests\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/pulls/{pull_number}/reviews": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}": [
+      "Repository permissions for \"Pull requests\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/comments": [
+      "Repository permissions for \"Pull requests\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/dismissals": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/events": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "PUT /repos/{owner}/{repo}/pulls/{pull_number}/update-branch": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/stacks": [
+      "Repository permissions for \"Pull requests\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/stacks": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/stacks/{stack_number}": [
+      "Repository permissions for \"Pull requests\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/stacks/{stack_number}/add": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/stacks/{stack_number}/unstack": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "GET /rate_limit": [],
+    "GET /repos/{owner}/{repo}/comments/{comment_id}/reactions": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/comments/{comment_id}/reactions": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/comments/{comment_id}/reactions/{reaction_id}": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/issues/comments/{comment_id}/reactions": [
+      "Repository permissions for \"Issues\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/issues/comments/{comment_id}/reactions": [
+      "Repository permissions for \"Issues\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/issues/comments/{comment_id}/reactions/{reaction_id}": [
+      "Repository permissions for \"Issues\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/issues/{issue_number}/reactions": [
+      "Repository permissions for \"Issues\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/issues/{issue_number}/reactions": [
+      "Repository permissions for \"Issues\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/issues/{issue_number}/reactions/{reaction_id}": [
+      "Repository permissions for \"Issues\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/pulls/comments/{comment_id}/reactions": [
+      "Repository permissions for \"Pull requests\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/pulls/comments/{comment_id}/reactions": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/pulls/comments/{comment_id}/reactions/{reaction_id}": [
+      "Repository permissions for \"Pull requests\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/releases/{release_id}/reactions": [],
+    "POST /repos/{owner}/{repo}/releases/{release_id}/reactions": [],
+    "DELETE /repos/{owner}/{repo}/releases/{release_id}/reactions/{reaction_id}": [],
+    "GET /repos/{owner}/{repo}/releases": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/releases": [
+      "Repository permissions for \"Contents\" · write (check additional requirements)",
+      "Repository permissions for \"Contents\" · write (check additional requirements)",
+      "Repository permissions for \"Workflows\" · write (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/releases/assets/{asset_id}": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/releases/assets/{asset_id}": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/releases/assets/{asset_id}": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/releases/generate-notes": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/releases/latest": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/releases/tags/{tag}": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/releases/{release_id}": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/releases/{release_id}": [
+      "Repository permissions for \"Contents\" · write (check additional requirements)",
+      "Repository permissions for \"Contents\" · write (check additional requirements)",
+      "Repository permissions for \"Workflows\" · write (check additional requirements)"
+    ],
+    "DELETE /repos/{owner}/{repo}/releases/{release_id}": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/releases/{release_id}/assets": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /orgs/{org}/repos": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "POST /orgs/{org}/repos": [
+      "Repository permissions for \"Administration\" · write (check additional requirements)",
+      "Repository permissions for \"Repository creation\" · write (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/activity": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/attestations": [
+      "Repository permissions for \"Attestations\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/attestations/{subject_digest}": [
+      "Repository permissions for \"Attestations\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/autolinks": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/autolinks": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/autolinks/{autolink_id}": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "DELETE /repos/{owner}/{repo}/autolinks/{autolink_id}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/automated-security-fixes": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/automated-security-fixes": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/automated-security-fixes": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/codeowners/errors": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/contents/{path}": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/contents/{path}": [
+      "Repository permissions for \"Contents\" · write (check additional requirements)",
+      "Repository permissions for \"Contents\" · write (check additional requirements)",
+      "Repository permissions for \"Workflows\" · write (check additional requirements)"
+    ],
+    "DELETE /repos/{owner}/{repo}/contents/{path}": [
+      "Repository permissions for \"Contents\" · write (check additional requirements)",
+      "Repository permissions for \"Contents\" · write (check additional requirements)",
+      "Repository permissions for \"Workflows\" · write (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/contributors": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/dispatches": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/forks": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/forks": [
+      "Repository permissions for \"Administration\" · write (check additional requirements)",
+      "Repository permissions for \"Contents\" · read (check additional requirements)",
+      "Repository permissions for \"Contents\" · read (check additional requirements)",
+      "Repository permissions for \"Repository creation\" · write (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/hash-algorithm": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/hooks": [
+      "Repository permissions for \"Webhooks\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/hooks": [
+      "Repository permissions for \"Webhooks\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/hooks/{hook_id}": [
+      "Repository permissions for \"Webhooks\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/hooks/{hook_id}": [
+      "Repository permissions for \"Webhooks\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/hooks/{hook_id}": [
+      "Repository permissions for \"Webhooks\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/hooks/{hook_id}/config": [
+      "Repository permissions for \"Webhooks\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/hooks/{hook_id}/config": [
+      "Repository permissions for \"Webhooks\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/hooks/{hook_id}/deliveries": [
+      "Repository permissions for \"Webhooks\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/hooks/{hook_id}/deliveries/{delivery_id}": [
+      "Repository permissions for \"Webhooks\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/hooks/{hook_id}/deliveries/{delivery_id}/attempts": [
+      "Repository permissions for \"Webhooks\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/hooks/{hook_id}/pings": [
+      "Repository permissions for \"Webhooks\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/hooks/{hook_id}/tests": [
+      "Repository permissions for \"Webhooks\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/immutable-releases": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/immutable-releases": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/immutable-releases": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/issue-types": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/languages": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/planning-statuses": [
+      "Repository permissions for \"Issues\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/private-vulnerability-reporting": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/private-vulnerability-reporting": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/private-vulnerability-reporting": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/properties/values": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/properties/values": [
+      "Repository permissions for \"Custom properties\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/readme": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/readme/{dir}": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/rules/branches/{branch}": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/rulesets": [],
+    "POST /repos/{owner}/{repo}/rulesets": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/rulesets/rule-suites": [
+      "Repository permissions for \"Administration\" · read (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/rulesets/rule-suites/{rule_suite_id}": [
+      "Repository permissions for \"Administration\" · read (check additional requirements)"
+    ],
+    "GET /repos/{owner}/{repo}/rulesets/{ruleset_id}": [],
+    "PUT /repos/{owner}/{repo}/rulesets/{ruleset_id}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/rulesets/{ruleset_id}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/rulesets/{ruleset_id}/history": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/rulesets/{ruleset_id}/history/{version_id}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/tags": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/tarball/{ref}": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/teams": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/topics": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/topics": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/vulnerability-alerts": [
+      "Repository permissions for \"Administration\" · read"
+    ],
+    "PUT /repos/{owner}/{repo}/vulnerability-alerts": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/vulnerability-alerts": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/zipball/{ref}": [
+      "Repository permissions for \"Contents\" · read"
+    ],
+    "POST /repos/{template_owner}/{template_repo}/generate": [
+      "Repository permissions for \"Administration\" · write (check additional requirements)",
+      "Repository permissions for \"Contents\" · read (check additional requirements)",
+      "Repository permissions for \"Contents\" · read (check additional requirements)",
+      "Repository permissions for \"Repository creation\" · write (check additional requirements)"
+    ],
+    "GET /repositories": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "GET /user/repos": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "POST /user/repos": [
+      "Repository permissions for \"Administration\" · write (check additional requirements)",
+      "Repository permissions for \"Repository creation\" · write (check additional requirements)"
+    ],
+    "GET /users/{username}/repos": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "GET /search/code": [],
+    "GET /search/commits": [],
+    "GET /search/issues": [],
+    "GET /search/labels": [
+      "Repository permissions for \"Metadata\" · read"
+    ],
+    "GET /search/repositories": [],
+    "GET /search/topics": [],
+    "GET /search/users": [],
+    "GET /orgs/{org}/secret-scanning/alerts": [
+      "Repository permissions for \"Secret scanning alerts\" · read"
+    ],
+    "GET /orgs/{org}/secret-scanning/custom-patterns": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "POST /orgs/{org}/secret-scanning/custom-patterns": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "DELETE /orgs/{org}/secret-scanning/custom-patterns": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "POST /orgs/{org}/secret-scanning/custom-patterns/dry-runs": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "DELETE /orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "PATCH /orgs/{org}/secret-scanning/custom-patterns/{pattern_id}": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /orgs/{org}/secret-scanning/pattern-configurations": [
+      "Organization permissions for \"Administration\" · read"
+    ],
+    "PATCH /orgs/{org}/secret-scanning/pattern-configurations": [
+      "Organization permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/secret-scanning/alerts": [
+      "Repository permissions for \"Secret scanning alerts\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}": [
+      "Repository permissions for \"Secret scanning alerts\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}": [
+      "Repository permissions for \"Secret scanning alerts\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}/locations": [
+      "Repository permissions for \"Secret scanning alerts\" · read"
+    ],
+    "GET /repos/{owner}/{repo}/secret-scanning/custom-patterns": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/secret-scanning/custom-patterns": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/secret-scanning/custom-patterns": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "DELETE /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "PATCH /repos/{owner}/{repo}/secret-scanning/custom-patterns/{pattern_id}": [
+      "Repository permissions for \"Administration\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/secret-scanning/push-protection-bypasses": [
+      "Repository permissions for \"Contents\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/secret-scanning/scan-history": [
+      "Repository permissions for \"Secret scanning alerts\" · read"
+    ],
+    "GET /advisories": [],
+    "GET /advisories/{ghsa_id}": [],
+    "GET /orgs/{org}/security-advisories": [
+      "Repository permissions for \"Repository security advisories\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/security-advisories": [
+      "Repository permissions for \"Repository security advisories\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/security-advisories": [
+      "Repository permissions for \"Repository security advisories\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/security-advisories/reports": [
+      "Repository permissions for \"Repository security advisories\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/security-advisories/{ghsa_id}": [
+      "Repository permissions for \"Repository security advisories\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/security-advisories/{ghsa_id}": [
+      "Repository permissions for \"Repository security advisories\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments": [
+      "Repository permissions for \"Repository security advisories\" · read"
+    ],
+    "POST /repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments": [
+      "Repository permissions for \"Repository security advisories\" · write"
+    ],
+    "GET /repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments/{comment_id}": [
+      "Repository permissions for \"Repository security advisories\" · read"
+    ],
+    "PATCH /repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments/{comment_id}": [
+      "Repository permissions for \"Repository security advisories\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/security-advisories/{ghsa_id}/cve": [
+      "Repository permissions for \"Repository security advisories\" · write"
+    ],
+    "POST /repos/{owner}/{repo}/security-advisories/{ghsa_id}/forks": [
+      "Repository permissions for \"Administration\" · write (check additional requirements)",
+      "Repository permissions for \"Repository security advisories\" · read (check additional requirements)"
+    ],
+    "GET /orgs/{org}/teams": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "POST /orgs/{org}/teams": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "GET /orgs/{org}/teams/{team_slug}": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "PATCH /orgs/{org}/teams/{team_slug}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "DELETE /orgs/{org}/teams/{team_slug}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "GET /orgs/{org}/teams/{team_slug}/invitations": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "GET /orgs/{org}/teams/{team_slug}/members": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "GET /orgs/{org}/teams/{team_slug}/memberships/{username}": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "PUT /orgs/{org}/teams/{team_slug}/memberships/{username}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "DELETE /orgs/{org}/teams/{team_slug}/memberships/{username}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "GET /orgs/{org}/teams/{team_slug}/repos": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "GET /orgs/{org}/teams/{team_slug}/repos/{owner}/{repo}": [
+      "Organization permissions for \"Members\" · read (check additional requirements)"
+    ],
+    "PUT /orgs/{org}/teams/{team_slug}/repos/{owner}/{repo}": [
+      "Organization permissions for \"Members\" · read (check additional requirements)",
+      "Repository permissions for \"Administration\" · write (check additional requirements)"
+    ],
+    "DELETE /orgs/{org}/teams/{team_slug}/repos/{owner}/{repo}": [
+      "Organization permissions for \"Members\" · read (check additional requirements)",
+      "Repository permissions for \"Administration\" · write (check additional requirements)"
+    ],
+    "GET /orgs/{org}/teams/{team_slug}/teams": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "GET /teams/{team_id}": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "PATCH /teams/{team_id}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "DELETE /teams/{team_id}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "GET /teams/{team_id}/invitations": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "GET /teams/{team_id}/members": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "GET /teams/{team_id}/members/{username}": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "PUT /teams/{team_id}/members/{username}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "DELETE /teams/{team_id}/members/{username}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "GET /teams/{team_id}/memberships/{username}": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "PUT /teams/{team_id}/memberships/{username}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "DELETE /teams/{team_id}/memberships/{username}": [
+      "Organization permissions for \"Members\" · write"
+    ],
+    "GET /teams/{team_id}/repos": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "GET /teams/{team_id}/repos/{owner}/{repo}": [
+      "Organization permissions for \"Members\" · read (check additional requirements)"
+    ],
+    "PUT /teams/{team_id}/repos/{owner}/{repo}": [
+      "Organization permissions for \"Members\" · read (check additional requirements)",
+      "Repository permissions for \"Administration\" · write (check additional requirements)"
+    ],
+    "DELETE /teams/{team_id}/repos/{owner}/{repo}": [
+      "Organization permissions for \"Members\" · read (check additional requirements)",
+      "Repository permissions for \"Administration\" · write (check additional requirements)"
+    ],
+    "GET /teams/{team_id}/teams": [
+      "Organization permissions for \"Members\" · read"
+    ],
+    "GET /user/teams": [],
+    "GET /user": [],
+    "PATCH /user": [
+      "User permissions for \"Profile\" · write"
+    ],
+    "GET /user/blocks": [
+      "User permissions for \"Block another user\" · read"
+    ],
+    "GET /user/blocks/{username}": [
+      "User permissions for \"Block another user\" · read"
+    ],
+    "PUT /user/blocks/{username}": [
+      "User permissions for \"Block another user\" · write"
+    ],
+    "DELETE /user/blocks/{username}": [
+      "User permissions for \"Block another user\" · write"
+    ],
+    "PATCH /user/email/visibility": [
+      "User permissions for \"Email addresses\" · write"
+    ],
+    "GET /user/emails": [
+      "User permissions for \"Email addresses\" · read"
+    ],
+    "POST /user/emails": [
+      "User permissions for \"Email addresses\" · write"
+    ],
+    "DELETE /user/emails": [
+      "User permissions for \"Email addresses\" · write"
+    ],
+    "GET /user/followers": [
+      "User permissions for \"Followers\" · read"
+    ],
+    "GET /user/following": [
+      "User permissions for \"Followers\" · read"
+    ],
+    "GET /user/following/{username}": [
+      "User permissions for \"Followers\" · read"
+    ],
+    "PUT /user/following/{username}": [
+      "User permissions for \"Followers\" · write"
+    ],
+    "DELETE /user/following/{username}": [
+      "User permissions for \"Followers\" · write"
+    ],
+    "GET /user/gpg_keys": [
+      "User permissions for \"GPG keys\" · read"
+    ],
+    "POST /user/gpg_keys": [
+      "User permissions for \"GPG keys\" · write"
+    ],
+    "GET /user/gpg_keys/{gpg_key_id}": [
+      "User permissions for \"GPG keys\" · read"
+    ],
+    "DELETE /user/gpg_keys/{gpg_key_id}": [
+      "User permissions for \"GPG keys\" · write"
+    ],
+    "GET /user/issue-fields": [
+      "User permissions for \"Issue Fields\" · read"
+    ],
+    "POST /user/issue-fields": [
+      "User permissions for \"Issue Fields\" · write"
+    ],
+    "PATCH /user/issue-fields/{issue_field_id}": [
+      "User permissions for \"Issue Fields\" · write"
+    ],
+    "DELETE /user/issue-fields/{issue_field_id}": [
+      "User permissions for \"Issue Fields\" · write"
+    ],
+    "GET /user/issue-types": [
+      "User permissions for \"Issue Types\" · read"
+    ],
+    "POST /user/issue-types": [
+      "User permissions for \"Issue Types\" · write"
+    ],
+    "PUT /user/issue-types/{issue_type_id}": [
+      "User permissions for \"Issue Types\" · write"
+    ],
+    "DELETE /user/issue-types/{issue_type_id}": [
+      "User permissions for \"Issue Types\" · write"
+    ],
+    "GET /user/keys": [
+      "User permissions for \"Git SSH keys\" · read"
+    ],
+    "POST /user/keys": [
+      "User permissions for \"Git SSH keys\" · write"
+    ],
+    "GET /user/keys/{key_id}": [
+      "User permissions for \"Git SSH keys\" · read"
+    ],
+    "DELETE /user/keys/{key_id}": [
+      "User permissions for \"Git SSH keys\" · write"
+    ],
+    "GET /user/public_emails": [
+      "User permissions for \"Email addresses\" · read"
+    ],
+    "GET /user/social_accounts": [],
+    "POST /user/social_accounts": [
+      "User permissions for \"Profile\" · write"
+    ],
+    "DELETE /user/social_accounts": [
+      "User permissions for \"Profile\" · write"
+    ],
+    "GET /user/ssh_signing_keys": [
+      "User permissions for \"SSH signing keys\" · read"
+    ],
+    "POST /user/ssh_signing_keys": [
+      "User permissions for \"SSH signing keys\" · write"
+    ],
+    "GET /user/ssh_signing_keys/{ssh_signing_key_id}": [
+      "User permissions for \"SSH signing keys\" · read"
+    ],
+    "DELETE /user/ssh_signing_keys/{ssh_signing_key_id}": [
+      "User permissions for \"SSH signing keys\" · write"
+    ],
+    "GET /user/{account_id}": [],
+    "GET /users": [],
+    "GET /users/{username}": [],
+    "POST /users/{username}/attestations/bulk-list": [],
+    "POST /users/{username}/attestations/delete-request": [
+      "Repository permissions for \"Attestations\" · write"
+    ],
+    "DELETE /users/{username}/attestations/digest/{subject_digest}": [
+      "Repository permissions for \"Attestations\" · write"
+    ],
+    "DELETE /users/{username}/attestations/{attestation_id}": [
+      "Repository permissions for \"Attestations\" · write"
+    ],
+    "GET /users/{username}/attestations/{subject_digest}": [],
+    "GET /users/{username}/followers": [],
+    "GET /users/{username}/following": [],
+    "GET /users/{username}/following/{target_user}": [],
+    "GET /users/{username}/gpg_keys": [],
+    "GET /users/{username}/keys": [
+      "User permissions for \"Git SSH keys\" · read"
+    ],
+    "GET /users/{username}/social_accounts": [],
+    "GET /users/{username}/ssh_signing_keys": []
+  }
+}

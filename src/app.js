@@ -47,6 +47,7 @@ function disconnect(message = "") {
   repos = [];
   orgs = [];
   page = 1;
+  previous = "";
   dirty = false;
   clearTimeout(idle);
   clearInterval(monitor);
@@ -171,6 +172,7 @@ $("#connect").onsubmit = async (e) => {
       "Search GitHub",
       "Backups",
       "Builder",
+      "Automation",
       "REST explorer",
       "GraphQL",
       "Activity",
@@ -256,7 +258,7 @@ async function go(name, arg = "") {
   if (!leave() || !context) return;
   dirty = false;
   previous = picker.value;
-  const ctx = context,
+  const ctx = { ...context },
     repo = ctx.repo,
     info = ctx.info,
     s = ctx.api;
@@ -354,6 +356,10 @@ async function go(name, arg = "") {
     name === "Secrets"
   )
     return (await import("./tools.js")).tools(ctx, pageRoot, name);
+  if (name === "Automation")
+    return (await import("./automation.js")).automation(ctx, pageRoot);
+  if (name === "Actions" && repo)
+    await (await import("./automation.js")).workflows(ctx, pageRoot);
   if (name === "GraphQL")
     return (await import("./explorer.js")).graphql(ctx, pageRoot);
   if (name === "Search GitHub") {

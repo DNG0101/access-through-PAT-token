@@ -98,7 +98,8 @@ export async function tools(ctx, root, name) {
     actions = el("div", null, "list"),
     filter = input("Filter directory"),
     branchList = select("Select branch", ["Select branch"]);
-  let opened = null,
+  let generation = 0,
+    opened = null,
     changed = false;
   function mark(value = true) {
     changed = value;
@@ -108,6 +109,7 @@ export async function tools(ctx, root, name) {
   function reset() {
     if (changed && !confirm("Discard changes?")) return false;
     mark(false);
+    generation++;
     opened = null;
     pane.replaceChildren();
     actions.replaceChildren();
@@ -116,6 +118,7 @@ export async function tools(ctx, root, name) {
   }
   async function browse(p, ref = branch.value) {
     if (!reset()) return;
+    const current = generation;
     path.value = p;
     const r = await api.request(
         base +
@@ -125,6 +128,7 @@ export async function tools(ctx, root, name) {
           encodeURIComponent(ref),
       ),
       data = r.data;
+    if (current !== generation || !root.isConnected) return;
     if (Array.isArray(data)) {
       const list = el("div", null, "list");
       function render() {
@@ -222,7 +226,16 @@ export async function tools(ctx, root, name) {
         ))
       )
         return;
+      const currentGeneration = generation;
       await api.request(url, del ? "DELETE" : "PUT", body);
+      if (
+        !root.isConnected ||
+        generation !== currentGeneration ||
+        text !== area.value
+      ) {
+        notice("Commit accepted. Reload and compare before saving again.");
+        return;
+      }
       mark(false);
       notice("GitHub accepted the commit");
       await browse(del ? p.split("/").slice(0, -1).join("/") : p);

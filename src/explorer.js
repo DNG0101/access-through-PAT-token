@@ -41,6 +41,7 @@ export async function explore(ctx, root, q) {
       "All operations",
       "Dynamic forms",
       "Excluded",
+      "Fine-grained listed",
     ]),
     list = el("div", null, "list"),
     editor = el("div", null, "list");
@@ -53,7 +54,10 @@ export async function explore(ctx, root, q) {
       (o) =>
         (!category.selectedIndex || o.category === category.value) &&
         (!method.selectedIndex || o.method === method.value) &&
-        (!compat.selectedIndex || o.dynamic === (compat.selectedIndex === 1)) &&
+        (compat.selectedIndex === 3
+          ? o.fineGrained
+          : !compat.selectedIndex ||
+            o.dynamic === (compat.selectedIndex === 1)) &&
         terms.every((t) =>
           (o.id + " " + o.path + " " + o.title).toLowerCase().includes(t),
         ),
@@ -98,7 +102,9 @@ export async function explore(ctx, root, q) {
       el(
         "p",
         o.blocked ||
-          "Permission " +
+          "Permission unverified · " +
+            o.pat +
+            " · " +
             o.permissions +
             ". Check token type, role, organization policy and plan.",
       ),
@@ -237,6 +243,14 @@ export async function explore(ctx, root, q) {
       }
       const r = await ctx.api.request(path, o.method, data, media);
       display(out, r);
+      out.prepend(
+        el(
+          "small",
+          (o.method === "GET" ? "Read available" : "Write accepted") +
+            " for this request only. " +
+            (r.headers["x-accepted-github-permissions"] || ""),
+        ),
+      );
       if (r.headers.link)
         for (let [, url, rel] of r.headers.link.matchAll(
           /<([^>]+)>; rel="(next|prev)"/g,

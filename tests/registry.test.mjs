@@ -20,3 +20,9 @@ test("registry IDs, paths, schema records and exclusions", () => {
   }
   assert.equal(new Set(operations.map((o) => o.id)).size, operations.length);
 });
+test("documented fine-grained permissions are separate from granted access", () => {
+  const issue = operations.find((o) => o.id === "issues/create");
+  assert.ok(issue.fineGrained);
+  assert.match(issue.permissions, /Issues/);
+  assert.equal(issue.live, "not tested");
+});
