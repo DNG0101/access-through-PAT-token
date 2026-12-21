@@ -1,3 +1,4 @@
+import { repoName } from "./access.js";
 import { actions, selection } from "./directory.js";
 import { Session, redact } from "./client.js";
 import {
@@ -44,6 +45,7 @@ for (const event of ["keydown", "pointerdown", "input"])
   addEventListener(event, touch);
 function disconnect(message = "") {
   session?.close();
+  context?.access.clear();
   session = account = context = undefined;
   repos = [];
   orgs = [];
@@ -110,6 +112,11 @@ $("#connect").onsubmit = async (e) => {
   submit.textContent = "Connecting…";
   try {
     if (!isSecureContext) throw Error("Use HTTPS or localhost");
+    const tokenType = pat.value.trim().startsWith("github_pat_")
+      ? "Fine-grained PAT"
+      : pat.value.trim().startsWith("ghp_")
+        ? "Classic PAT"
+        : "GitHub token";
     session = new Session(
       pat.value.trim(),
       () => disconnect("Token invalid or expired. Reconnect."),
@@ -128,6 +135,10 @@ $("#connect").onsubmit = async (e) => {
       r.headers["github-authentication-token-expiration"] || "Not exposed";
     context = {
       api: s,
+      tokenType,
+      scopes: account.scopes,
+      expiry: account.expiry,
+      access: new Map(),
       get repo() {
         return picker.value;
       },
@@ -138,6 +149,37 @@ $("#connect").onsubmit = async (e) => {
         return account.login;
       },
       go,
+      syncRepository(path, method, data) {
+        if (s !== session) return;
+        const matched = path.match(/^\/repos\/([\w.-]+\/[\w.-]+)$/);
+        const old = matched?.[1];
+        const exists =
+          old &&
+          repos.findIndex(
+            (r) => r.full_name.toLowerCase() === old.toLowerCase(),
+          );
+        if (method === "DELETE" && old && exists >= 0) {
+          repos.splice(exists, 1);
+          picker.remove(exists);
+        } else if (data?.full_name && data?.id && repoName(data.full_name)) {
+          const index = repos.findIndex(
+            (r) => r.id === data.id || r.full_name === data.full_name,
+          );
+          if (index < 0) {
+            repos.push(data);
+            picker.add(new Option(data.full_name, data.full_name));
+          } else {
+            repos[index] = data;
+            picker.options[index].text = data.full_name;
+            picker.options[index].value = data.full_name;
+          }
+        }
+      },
+      selectRepo(full) {
+        if (session !== s || !repos.some((r) => r.full_name === full)) return;
+        picker.value = full;
+        return go("Overview");
+      },
       dirty: (v) => (dirty = v),
     };
     login.hidden = true;
@@ -154,6 +196,7 @@ $("#connect").onsubmit = async (e) => {
     nav.append(profile);
     for (let name of [
       "Overview",
+      "My access",
       "All tasks",
       "Repositories",
       "Files & data",
@@ -268,6 +311,53 @@ async function go(name, arg = "", presets = {}) {
     b.classList.toggle("active", b.textContent === name);
   const pageRoot = el("div", null, "list");
   work.replaceChildren(el("h2", name), pageRoot);
+  if (name === "My access")
+    return (await import("./explorer.js")).myAccess(ctx, pageRoot);
+  if (name === "Repositories") {
+    const query = input("Filter loaded repositories"),
+      list = el("div", null, "list");
+    function render() {
+      const hits = repos.filter((r) =>
+        r.full_name.toLowerCase().includes(query.value.toLowerCase()),
+      );
+      list.replaceChildren(el("small", hits.length + " loaded matches"));
+      for (const hit of hits.slice(0, 100))
+        list.append(
+          btn(
+            hit.full_name +
+              " · " +
+              (hit.visibility || "visibility unknown") +
+              " · " +
+              hit.default_branch,
+            () => ctx.selectRepo(hit.full_name),
+          ),
+        );
+      if (hits.length > 100)
+        list.append(el("small", "Narrow your filter to see more matches."));
+    }
+    query.oninput = render;
+    render();
+    pageRoot.append(
+      box(
+        row(
+          query,
+          btn("Load more repositories", async () => {
+            await loadRepos();
+            render();
+          }),
+        ),
+        row(
+          btn("Create personal repository", () =>
+            go("REST explorer", "repos/create-for-authenticated-user"),
+          ),
+          btn("Create organization repository", () =>
+            go("REST explorer", "repos/create-in-org"),
+          ),
+        ),
+        list,
+      ),
+    );
+  }
   if (name === "All tasks")
     return (await import("./explorer.js")).directory(ctx, pageRoot);
   if (name === "Overview") {
@@ -294,9 +384,29 @@ async function go(name, arg = "", presets = {}) {
         el("small", "Expires · " + account.expiry),
       ),
     );
+    const target = input("owner/repository or GitHub URL");
+    async function openRepo() {
+      const full = repoName(target.value);
+      const data = (await s.request("/repos/" + full)).data;
+      if (!pageRoot.isConnected || session !== s) return;
+      if (
+        !data.full_name ||
+        data.full_name.toLowerCase() !== full.toLowerCase()
+      )
+        throw Error("Could not verify repository");
+      const idx = repos.findIndex((r) => r.full_name === data.full_name);
+      if (idx < 0) {
+        repos.push(data);
+        picker.add(new Option(data.full_name, data.full_name));
+      } else repos[idx] = data;
+      picker.value = data.full_name;
+      await go("Overview");
+    }
     pageRoot.append(
+      row(target, btn("Open repository", openRepo)),
       row(
-        btn("Browse all GitHub tasks", () => go("All tasks"), "primary"),
+        btn("Check my access", () => go("My access"), "primary"),
+        btn("Browse all GitHub tasks", () => go("All tasks")),
         btn("GraphQL builder", () => go("GraphQL")),
         btn("Refresh repositories", async () => {
           const current = picker.value;

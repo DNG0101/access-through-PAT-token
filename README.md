@@ -2,7 +2,7 @@
 
 A personal browser console for GitHub.com. The client calls GitHub directly. No application server, owner token, telemetry or persistent sign-in is required.
 
-[Pages site](https://dng0101.github.io/PAT/) · [Local build](https://dng0101.github.io/PAT/local.zip) · [Operation report](https://dng0101.github.io/PAT/coverage.json) · [Verification runs](https://github.com/DNG0101/PAT/actions/workflows/verify.yml)
+[Pages site](https://dng0101.github.io/access-through-PAT-token/) · [Local build](https://dng0101.github.io/access-through-PAT-token/local.zip) · [Operation report](https://dng0101.github.io/access-through-PAT-token/coverage.json) · [Verification runs](https://github.com/DNG0101/access-through-PAT-token/actions/workflows/verify.yml)
 
 ## Start safely
 
@@ -24,6 +24,14 @@ A personal browser console for GitHub.com. The client calls GitHub directly. No 
 | Security and administration | Specific alert or administration permission and required role or plan |
 
 Always check the linked endpoint documentation. The permissions index is descriptive. GitHub may accept alternative permission sets or require more than one. No writes are used to discover access.
+
+## Check what your token can access
+
+Choose **Overview → Check my access**. Choose **Account** for seven checks or **Selected repository** for nineteen checks. Check one area or choose **Check reads**. Each check requests a specific resource using GET. The screen displays status only. It never creates, deletes or modifies data as a permission test. Change repository to assess another target. Results stay in the current tab until disconnect, and you can rerun checks after permission changes.
+
+A successful public read does not establish private access. HTTP 404 may mean a missing resource or one hidden from the token. HTTP 403 can indicate policy, SSO, missing permissions or rate limits. GitHub's accepted permission headers describe endpoint requirements. They do not enumerate your token's actual grants. Expand **Permissions and related task** to see the published requirements and open the action form.
+
+Use **Open repository** on Overview to select an exact owner/repository or github.com repository URL, even outside the first page of results. **Repositories** also filters loaded entries and offers personal and organization creation. The selector picks up successful creates and renames returned by GitHub. After a deletion, select the next repository before starting another task.
 
 ## Find any task
 

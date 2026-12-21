@@ -60,6 +60,9 @@ export class Session {
     if (!token || /\s/.test(token)) throw Error("Enter a valid token");
     this.#token = token;
   }
+  get signal() {
+    return this.#controller.signal;
+  }
   cancel() {
     this.#controller.abort();
     this.#controller = new AbortController();
@@ -224,7 +227,7 @@ export class Session {
           if (response.status === 429 || /secondary rate limit/i.test(raw))
             this.#pause = Math.max(this.#pause, Date.now() + 60000);
           if (response.status === 401) this.expired();
-          throw Error(
+          const error = Error(
             method +
               " " +
               redact(path.split("?")[0]) +
@@ -235,6 +238,20 @@ export class Session {
               " " +
               redact(raw.split(token).join("[redacted]")).slice(0, 800),
           );
+          const hints: Record<string, string> = {};
+          for (const k of [
+            "x-accepted-github-permissions",
+            "x-accepted-oauth-scopes",
+            "retry-after",
+            "x-ratelimit-remaining",
+          ])
+            if (h[k]) hints[k] = redact(h[k]);
+          if (h["x-github-sso"]) hints["x-github-sso"] = "required";
+          throw Object.assign(error, {
+            status: response.status,
+            headers: hints,
+            limited: this.#pause > Date.now() || response.status === 429,
+          });
         }
         if (!binary && read && h.etag && raw.length < 1500000 && response.ok) {
           if (this.#cache.size >= 12)

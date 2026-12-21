@@ -16,7 +16,9 @@ export function fieldsFor(
   const useNested =
     depth < 5 &&
     !options &&
-    (type === "array" || s.properties || alternatives?.length);
+    (type === "array" ||
+      Object.keys(s.properties || {}).length ||
+      alternatives?.length);
   function checked(v) {
     if (v !== undefined) validate(v, s, name);
     return v;
@@ -123,6 +125,13 @@ export function fieldsFor(
           ? 4
           : 0,
       );
+  if (
+    ["password", "client_secret", "access_token", "secret", "token"].includes(
+      name,
+    ) &&
+    node.tagName === "INPUT"
+  )
+    node.type = "password";
   if (options && value !== "") node.value = String(value);
   if (!options && s.default !== undefined)
     node.placeholder = "Default · " + String(s.default);

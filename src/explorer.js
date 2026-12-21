@@ -137,6 +137,16 @@ export async function explore(ctx, root, q) {
           "Dispatch and rerun can execute code. Review workflow files and permissions first.",
         ),
       );
+    if (
+      o.id === "repos/create-for-authenticated-user" ||
+      o.id === "repos/create-in-org"
+    )
+      card.append(
+        el(
+          "p",
+          "Choose a name, visibility and initialization. Set auto_init to true to start with a README and a default branch.",
+        ),
+      );
     const [owner, repo] = ctx.repo.split("/"),
       defaults = { owner, repo, username: ctx.user, ...ctx.presets };
     if (o.deprecated)
@@ -276,6 +286,32 @@ export async function explore(ctx, root, q) {
         return;
       }
       display(out, r);
+      if (o.method !== "GET" && o.method !== "HEAD") ctx.access?.clear();
+      if (
+        [
+          "repos/get",
+          "repos/create-for-authenticated-user",
+          "repos/create-in-org",
+          "repos/create-using-template",
+          "repos/create-fork",
+          "repos/update",
+          "repos/delete",
+        ].includes(o.id)
+      ) {
+        ctx.syncRepository?.(path, o.method, r.data);
+        if (r.data?.full_name)
+          out.prepend(
+            btn(
+              "Open " + r.data.full_name,
+              () => ctx.selectRepo(r.data.full_name),
+              "primary",
+            ),
+          );
+        if (o.id === "repos/delete" || o.id === "repos/update")
+          card.querySelectorAll("button").forEach((button) => {
+            if (button.textContent === "Execute") button.remove();
+          });
+      }
       out.prepend(
         el(
           "small",
@@ -522,7 +558,7 @@ export async function directory(ctx, root) {
     }
     count.textContent =
       hits +
-      " matching operations · " +
+      (hits === 1 ? " matching operation · " : " matching operations · ") +
       ops.filter((o) => o.dynamic).length +
       " forms · permissions depend on token and target";
     grid.replaceChildren();
@@ -554,5 +590,152 @@ export async function directory(ctx, root) {
       );
   }
   search.oninput = method.onchange = render;
+  render();
+}
+
+export async function myAccess(ctx, root) {
+  const { checks, checkPath, accessResult } = await import("./access.js");
+  const ops = (registry ??= (await json("coverage")).operations);
+  const lookup = new Map(ops.map((o) => [o.id, o]));
+  const verified = ctx.access;
+  const scope = select("Check target", ["Selected repository", "Account"]);
+  if (!ctx.repo) scope.selectedIndex = 1;
+  const list = el("div", null, "grid"),
+    summary = el("p"),
+    progress = el("small");
+  progress.setAttribute("role", "status");
+  let entries = [],
+    busy = false;
+  const batch = btn("Check reads", () => verify(entries), "primary");
+  function render() {
+    list.replaceChildren();
+    const repository = scope.selectedIndex === 0;
+    entries = [];
+    for (const [name, id, related] of checks) {
+      const op = lookup.get(id),
+        next = lookup.get(related);
+      if (
+        !op ||
+        op.path.includes("{owner}") !== repository ||
+        (repository && !ctx.repo)
+      )
+        continue;
+      const path = checkPath(op, ctx.repo);
+      const result = el("p", verified.get(path) || "Not checked");
+      const single = btn("Check " + name, () => verify([entry]));
+      const entry = { path, result, single };
+      entries.push(entry);
+      const options = el("details");
+      options.append(
+        el("summary", "Permissions and related task"),
+        el("p", op.permissions),
+      );
+      if (next)
+        options.append(
+          btn(next.title, () =>
+            related === "actions/create-or-update-repo-secret"
+              ? ctx.go("Secrets")
+              : ctx.go("REST explorer", related),
+          ),
+          el(
+            "small",
+            "Access to this separate task is unverified. " + next.permissions,
+          ),
+        );
+      list.append(
+        box(
+          el("b", name),
+          result,
+          row(
+            single,
+            btn("Open task", () => ctx.go("REST explorer", id)),
+          ),
+          options,
+        ),
+      );
+    }
+    batch.disabled = !entries.length;
+    summary.textContent = entries.length
+      ? (repository ? ctx.repo : ctx.user) +
+        " · " +
+        entries.length +
+        " read checks available. Each uses one GET request."
+      : "Select a repository to check its access.";
+    tally();
+  }
+  function tally() {
+    progress.textContent =
+      entries.filter((e) => verified.get(e.path)?.startsWith("Read confirmed"))
+        .length +
+      " confirmed · " +
+      entries.filter((e) => verified.has(e.path)).length +
+      " checked";
+  }
+  async function verify(items) {
+    if (busy) return;
+    busy = true;
+    const signal = ctx.api.signal;
+    const buttons = [batch, scope, ...entries.map((e) => e.single)];
+    buttons.forEach((b) => (b.disabled = true));
+    try {
+      for (const e of items) {
+        if (!root.isConnected || signal.aborted) break;
+        e.result.textContent = "Checking…";
+        let stop = false;
+        try {
+          const r = await ctx.api.request(e.path);
+          e.result.textContent = accessResult(r.status, r.headers);
+          stop = r.headers["x-ratelimit-remaining"] === "0";
+        } catch (err) {
+          if (signal.aborted) {
+            e.result.textContent = verified.get(e.path) || "Cancelled";
+            break;
+          }
+          e.result.textContent = accessResult(
+            err.status,
+            err.headers,
+            err.limited,
+          );
+          stop =
+            !err.status ||
+            err.limited ||
+            err.status === 401 ||
+            err.status >= 500;
+        }
+        if (!root.isConnected) break;
+        verified.set(e.path, e.result.textContent);
+        tally();
+        if (stop) {
+          progress.textContent += " · stopped early";
+          break;
+        }
+      }
+    } finally {
+      buttons.forEach((b) => (b.disabled = false));
+      busy = false;
+    }
+  }
+  root.append(
+    box(
+      el("b", ctx.user + " · " + ctx.tokenType),
+      el(
+        "small",
+        "Classic scopes · " + ctx.scopes + " · Expires " + ctx.expiry,
+      ),
+      el(
+        "p",
+        "Read checks only verify the indicated request. Public data can be readable with no extra permissions. Writes are never tested automatically.",
+      ),
+      row(
+        scope,
+        batch,
+        btn("All tasks", () => ctx.go("All tasks")),
+      ),
+      summary,
+      progress,
+    ),
+    list,
+  );
+  scope.onchange = render;
   render();
 }

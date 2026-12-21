@@ -2,8 +2,10 @@ import http from "node:http";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 const pw = await import(process.env.PW || "playwright");
+const basePath = "/access-through-PAT-token/";
 const server = http.createServer((req, res) => {
-  const path = req.url.slice(5) || "index.html";
+  if (!req.url.startsWith(basePath)) return res.writeHead(404).end();
+  const path = req.url.slice(basePath.length) || "index.html";
   if (!/^[\w.-]+$/.test(path) || !fs.existsSync("dist/" + path)) {
     res.writeHead(404).end();
     return;
@@ -86,6 +88,11 @@ try {
           if (req.method() !== "GET") writes.push([p, req.postDataJSON()]);
           const response = {
             "/user": { login: "alex" },
+            "/repos/alex/other": {
+              full_name: "alex/other",
+              default_branch: "main",
+              id: 42,
+            },
             "/user/repos": [
               {
                 full_name: "alex/demo",
@@ -138,7 +145,7 @@ try {
             headers: { "access-control-allow-origin": "*" },
           });
         });
-        await page.goto("http://127.0.0.1:" + server.address().port + "/PAT/");
+        await page.goto("http://127.0.0.1:" + server.address().port + basePath);
         const click = (name) =>
           page.getByRole("button", { name, exact: true }).first().click();
         const seen = (text) =>
@@ -180,6 +187,28 @@ try {
           console.log(total, "operation forms rendered");
           assert.ok(total > 1200);
         }
+        assert.equal(
+          await page.locator("#login a").first().getAttribute("href"),
+          "https://github.com/DNG0101/access-through-PAT-token",
+        );
+        await click("Check my access");
+        await click("Check reads");
+        await seen("19 confirmed · 19 checked");
+        await page.getByLabel("Check target").selectOption("Account");
+        await click("Check reads");
+        await seen("7 confirmed · 7 checked");
+        assert.equal(writes.length, 0);
+        await click("Overview");
+        await page
+          .getByLabel("owner/repository or GitHub URL")
+          .fill("https://github.com/alex/other");
+        await click("Open repository");
+        await page.getByRole("heading", { name: "alex/other" }).waitFor();
+        await click("My access");
+        await seen("0 confirmed · 0 checked");
+        await click("Repositories");
+        await page.getByLabel("Filter loaded repositories").fill("demo");
+        await page.getByRole("button", { name: /alex\/demo ·/ }).click();
         await click("Browse all GitHub tasks");
         await page
           .getByLabel("What do you want to do?")

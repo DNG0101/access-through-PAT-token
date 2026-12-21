@@ -63,6 +63,10 @@ jobs:
         env:
           SITE: ${{ steps.pages.outputs.page_url }}
         run: |
-          curl -fsSL --retry 5 "$SITE" | grep -q 'GitHub Universal Control Center'
+          curl -fsSL --retry 5 "$SITE" -o "$RUNNER_TEMP/live.html"
+          grep -q 'GitHub Universal Control Center' "$RUNNER_TEMP/live.html"
+          grep -Fq "https://github.com/$GITHUB_REPOSITORY" "$RUNNER_TEMP/live.html"
+          curl -fsSL --retry 5 "${SITE%/}/access.js" -o "$RUNNER_TEMP/access.js"
+          grep -q 'function checkPath' "$RUNNER_TEMP/access.js"
           curl -fsSL --retry 5 "${SITE%/}/coverage.json" | jq -e '.total > 900'
           echo "Verified $SITE and operation registry at $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"

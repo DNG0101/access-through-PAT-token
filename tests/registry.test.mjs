@@ -66,3 +66,36 @@ test("quick actions and contextual buttons point to active forms", () => {
       id,
     );
 });
+import { checks, checkPath, repoName, accessResult } from "../dist/access.js";
+test("access checks only target documented GETs and never infer writes", () => {
+  for (const [, read, related] of checks) {
+    const o = operations.find((op) => op.id === read);
+    assert.equal(o.method, "GET");
+    assert.ok(operations.find((op) => op.id === related)?.dynamic);
+    const path = checkPath(o, "owner/project");
+    assert.equal(new URL(safePath(path)).origin, "https://api.github.com");
+    assert.throws(() => checkPath({ ...o, method: "POST" }, "owner/project"));
+    assert.doesNotMatch(accessResult(200), /write/i);
+  }
+  assert.match(accessResult(403, { "x-github-sso": "required" }), /SSO/);
+  assert.match(accessResult(403, {}, true), /Rate limited/);
+  assert.match(accessResult(404), /hidden/);
+  assert.match(
+    accessResult(403, { "x-accepted-github-permissions": "issues=read" }),
+    /issues=read/,
+  );
+});
+test("repository selector accepts only GitHub repository names", () => {
+  assert.equal(
+    repoName("https://github.com/alex/test-repo/"),
+    "alex/test-repo",
+  );
+  for (const bad of [
+    "https://example.com/a/b",
+    "a/..",
+    "a/b?token=foo",
+    "a/b/c",
+    "a/%2e%2e",
+  ])
+    assert.throws(() => repoName(bad));
+});
